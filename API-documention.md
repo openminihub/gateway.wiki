@@ -18,9 +18,9 @@ name | String | Object name
 parentid | String | Parent object ID | YES
 
 ### OUT: payload :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-id | String | Object ID |
+Property | Type | Description
+--- | --- | ---
+id | String | Object ID
 
 
 ## listObjects - List the Places
@@ -30,8 +30,8 @@ Property | Type | Description | Optional?
 parentid | String[] | Array of parent object ID | YES
 
 ### OUT: payload[] :
-Property | Type | Description | Optional?
---- | --- | --- | ---
+Property | Type | Description
+--- | --- | ---
 name | String | Object name
 parentid | String | Parent object ID
 devices | String[] | Array of devices ID attached to place
@@ -45,8 +45,8 @@ Property | Type | Description | Optional?
 id | String[] | Array of object ID to remove
 
 ### OUT: payload :
-Property | Type | Description | Optional?
---- | --- | --- | ---
+Property | Type | Description
+--- | --- | ---
 message | String | Message
 
 
@@ -58,8 +58,8 @@ name | String | Virtual device name
 contacttype | String[] | Array of contact types
 
 OUT: payload :
-Property | Type | Description | Optional?
---- | --- | --- | ---
+Property | Type | Description
+--- | --- | ---
 id | String | Device type ID
 
 
@@ -70,8 +70,8 @@ Property | Type | Description | Optional?
 id | String[] | Array of device type ID
 
 ### OUT: payload :
-Property | Type | Description | Optional?
---- | --- | --- | ---
+Property | Type | Description
+--- | --- | ---
 message | String | Message
 
 
@@ -82,8 +82,8 @@ Property | Type | Description | Optional?
 contacttype | String[] | Array of list contact types | YES
 
 ### OUT: payload:
-Property | Type | Description | Optional?
---- | --- | --- | ---
+Property | Type | Description
+--- | --- | ---
 name | String | Device name
 contacttype | String[] | Array of contact types in device
 id | String | Device type ID
@@ -102,21 +102,28 @@ contact[] |
 |   | contactid | String | Node contact id
 
 ### OUT: payload:
-Property | Type | Description | Optional?
---- | --- | --- | ---
+Property | Type | Description
+--- | --- | ---
 id | String | Device ID
 
 
 ## listDevices - list virtual devices
-IN: parameters :
-devicetypeid      String[]  Array of device type ID - OPTIONAL
-objectid          String[]  Array of object ID - OPTIONAL
-contacttype       String[]  Array of contact type - OPTIONAL
+### IN: parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+devicetypeid | String[] | Array of device type ID | YES
+objectid | String[] | Array of object ID | YES
+contacttype | String[] | Array of contact type | YES
 
-OUT:
-id, result        Number    command id, command result[0-false,1-true]
-payload[]:
-device, name, object, messages:[], id }]
+### OUT: payload[]:
+Property | Sub-property |Type | Description
+--- | --- | --- | ---
+name |   | String | Virtual device name
+contact[] |
+|   | contacttype | String | Contact type
+|   | nodeid | String | Node ID
+|   | contactid | String | Node contact id
+id |   | String | Device ID
 
 
 ## removeDevice - remove virtual device
