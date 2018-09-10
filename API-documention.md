@@ -1,7 +1,6 @@
 # OpenMiniHub Gateway API
 
 ## createObject - Create the new Place
-===================================
 IN:  parameters :
 name              String    Object name
 parentid          String    Parent object ID - OPTIONAL
@@ -13,7 +12,6 @@ id                String    Object ID
 
 
 ## listObjects - List the Places
-=============================
 IN:  parameters :
 parentid          String[]  Array of parent object ID - OPTIONAL
 
@@ -27,7 +25,6 @@ id                String    Object ID
 
 
 ## removeObject - Remove the Place
-===============================
 IN:  parameters :
 id                String[]  Array of object ID to remove
 
@@ -38,7 +35,6 @@ message           String    Message
 
 
 ## createDeviceType - create virtual device
-========================================
 IN:  parameters :
 name              String    Virtual device name
 contacttype       String[]  Array of contact types
@@ -50,7 +46,6 @@ id                String    Device type ID
 
 
 ## removeDeviceType - Remove virtual device template
-=================================================
 IN:  parameters :
 id                String[]  Array of device type ID
 
@@ -60,8 +55,7 @@ payload :
 message           String    Message
 
 
-listDeviceTypes - list availale virtual devices by contact type
-===============================================================
+##listDeviceTypes - list availale virtual devices by contact type
 IN:  parameters :
 contacttype       String[]  Array of list contact types - OPTIONAL
 
@@ -73,8 +67,7 @@ contacttype       String[]  Array of contact types in device
 id                String    Device type ID
 
 
-createDevice - Create virtual device from template
-==================================================
+## createDevice - Create virtual device from template
 IN: parameters :
 devicetypeid      String    Device type ID
 name              String    Device name
@@ -90,8 +83,7 @@ payload:
 id                String    Device ID
 
 
-listDevices - list virtual devices
-==================================
+## listDevices - list virtual devices
 IN: parameters :
 devicetypeid      String[]  Array of device type ID - OPTIONAL
 objectid          String[]  Array of object ID - OPTIONAL
@@ -103,8 +95,7 @@ payload[]:
 device, name, object, messages:[], id }]
 
 
-removeDevice - remove virtual device
-====================================
+## removeDevice - remove virtual device
 IN:  parameters :
 id               String[]   Array of device ID
 
@@ -114,8 +105,7 @@ payload[]:
 message           String    Message
 
 
-listContactTypes - List defined contact types
-=============================================
+## listContactTypes - List defined contact types
 IN: parameters :
 contacttypes      String[]  Array of list contact types - OPTIONAL
 
@@ -127,8 +117,7 @@ value             String    Contact type value ID
 id                String    Contact type ID
 
 
-listMessageTypes - List contact message types
-=============================================
+## listMessageTypes - List contact message types
 IN: parameters :
 msgtype           String[]  Contact message type - OPTIONAL
 
@@ -140,8 +129,7 @@ value             String    Contact message type value ID
 id                String    Contact message type ID
 
 
-listNodes - Get list of nodes
-=============================
+## listNodes - Get list of nodes
 IN:  none
 
 OUT: 
@@ -155,8 +143,7 @@ contacts          String[]  node contacts {id, type}
 id                String    node ID
 
 
-updateGateway - update Gateway software from git repo
-=====================================================
+## updateGateway - update Gateway software from git repo
 IN: none
 
 OUT:
