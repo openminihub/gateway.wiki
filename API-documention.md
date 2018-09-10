@@ -1,14 +1,18 @@
 # OpenMiniHub Gateway API
 By default all IN has
-* ID
-* CMD
-* PARAMETERS
+Property | Type | Description
+--- | --- | ---
+ID | Number | Command ID
+CMD | String | Command name
+PARAMETERS | Array | List of parameters required for command
 
 Out has:
-* ID
-* RESULT
-* PAYLOAD
-id, result        Number    command id, command result[0-false,1-true]
+Property | Type | Description
+--- | --- | ---
+ID | Number | Command ID
+RESULT | NUMBER | Command result [0-false,1-true]
+PAYLOAD | Array | List of payload
+
 
 ## createObject - Create the new Place
 ### IN:  parameters :
