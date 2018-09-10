@@ -1,14 +1,26 @@
 # OpenMiniHub Gateway API
+By default all IN has
+* ID
+* CMD
+* PARAMETERS
+
+Out has:
+* ID
+* RESULT
+* PAYLOAD
+id, result        Number    command id, command result[0-false,1-true]
 
 ## createObject - Create the new Place
 ### IN:  parameters :
-* `name              String    Object name`
-* `parentid          String    Parent object ID - OPTIONAL`
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+name | String | Object name
+parentid | String | Parent object ID | YES
 
-### OUT:
-id, result        Number    command id, command result[0-false,1-true]
-payload :
-id                String    Object ID
+### OUT: payload :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+id | String | Object ID |
 
 
 ## listObjects - List the Places
