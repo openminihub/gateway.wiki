@@ -24,75 +24,87 @@ id | String | Object ID |
 
 
 ## listObjects - List the Places
-IN:  parameters :
-parentid          String[]  Array of parent object ID - OPTIONAL
+### IN:  parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+parentid | String[] | Array of parent object ID | YES
 
-OUT:
-id, result        Number    command id, command result[0-false,1-true]
-payload[] :
-name              String    Object name
-parentid          String    Parent object ID
-devices           String[]  Array of devices ID attached to place
-id                String    Object ID
+### OUT: payload[] :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+name | String | Object name
+parentid | String | Parent object ID
+devices | String[] | Array of devices ID attached to place
+id | String | Object ID
 
 
 ## removeObject - Remove the Place
-IN:  parameters :
-id                String[]  Array of object ID to remove
+### IN:  parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+id | String[] | Array of object ID to remove
 
-OUT:
-id, result        Number    command id, command result[0-false,1-true]
-payload :
-message           String    Message
+### OUT: payload :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+message | String | Message
 
 
 ## createDeviceType - create virtual device
-IN:  parameters :
-name              String    Virtual device name
-contacttype       String[]  Array of contact types
+### IN:  parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+name | String | Virtual device name
+contacttype | String[] | Array of contact types
 
-OUT:
-id, result        Number    command id, command result[0-false,1-true]
-payload :
-id                String    Device type ID
+OUT: payload :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+id | String | Device type ID
 
 
 ## removeDeviceType - Remove virtual device template
-IN:  parameters :
-id                String[]  Array of device type ID
+### IN:  parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+id | String[] | Array of device type ID
 
-OUT:
-id, result        Number    command id, command result[0-false,1-true]
-payload :
-message           String    Message
+### OUT: payload :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+message | String | Message
 
 
 ##listDeviceTypes - list availale virtual devices by contact type
-IN:  parameters :
-contacttype       String[]  Array of list contact types - OPTIONAL
+### IN:  parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+contacttype | String[] | Array of list contact types | YES
 
-OUT:
-id, result        Number    command id, command result[0-false,1-true]
-payload:
-name              String    Device name
-contacttype       String[]  Array of contact types in device
-id                String    Device type ID
+### OUT: payload:
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+name | String | Device name
+contacttype | String[] | Array of contact types in device
+id | String | Device type ID
 
 
 ## createDevice - Create virtual device from template
-IN: parameters :
-devicetypeid      String    Device type ID
-name              String    Device name
-objectid          String    Object ID
-contact[]:
-  contacttype       String    Contact type
-  nodeid            String    Node ID
-  contactid         String    Node contact id
+### IN: parameters :
+Property | Sub-property |Type | Description | Optional?
+--- | --- | --- | --- | ---
+devicetypeid |   | String | Device type ID
+name |   | String | Device name
+objectid |   | String | Object ID
+contact[] |
+|   | contacttype | String | Contact type
+|   | nodeid | String | Node ID
+|   | contactid | String | Node contact id
 
-OUT:
-id, result        Number    command id, command result[0-false,1-true]
-payload:
-id                String    Device ID
+### OUT: payload:
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+id | String | Device ID
 
 
 ## listDevices - list virtual devices
