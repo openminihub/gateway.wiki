@@ -182,6 +182,27 @@ id, result        Number    command id, command result[0-false,1-true]
 payload:
 message           String    Status about GW update process
 
+## getDeviceValues - Get requested device latest values
+===============
+###IN: parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+device | String[] | Array of device ID | YES
+
+###OUT: payload[] :
+Property | Type | Description
+--- | --- | ---
+devicetypeid | String | Device type ID
+objectid | String | Object ID
+nodeid | String | Node ID
+contactid | String | Contact id
+contacttype | String | Contact type
+msgtype | String | Message type id
+value | String | Message payload / value
+updated | String | Last update timestamp
+rssi | String | Signal strnegth
+id | String | Message ID
+
 
 
 
@@ -205,17 +226,6 @@ attachDeviceToObject - Attach the device to the Place
 ====================
 IN:  parameters : { object, device }
 OUT: id, result, payload:[{ message }]
-
-getDeviceValues - Get requested device latest values
-===============
-IN:  parameters : { devices:[] }
-OUT: id, result, payload:[{ device, type, message, value, updated, rssi, id }]
-
-
-
-
-
-
 
 ==============================
 ========== OBSOLETE ==========
