@@ -1,11 +1,11 @@
 # OpenMiniHub Gateway API
 
 ## createObject - Create the new Place
-IN:  parameters :
-name              String    Object name
-parentid          String    Parent object ID - OPTIONAL
+### IN:  parameters :
+* `name              String    Object name`
+* `parentid          String    Parent object ID - OPTIONAL`
 
-OUT:
+### OUT:
 id, result        Number    command id, command result[0-false,1-true]
 payload :
 id                String    Object ID
