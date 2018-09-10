@@ -69,7 +69,7 @@ Property | Type | Description
 --- | --- | ---
 id | String | Device type ID
 
-## (#removeDeviceType) - Remove virtual device template
+## removeDeviceType - Remove virtual device template
 ### IN:  parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
