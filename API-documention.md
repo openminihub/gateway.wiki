@@ -1,6 +1,6 @@
 # OpenMiniHub Gateway API
 List of API commands
-* [create an anchor](#anchors-in-markdown)
+* [create an anchor](#removeDeviceType)
 
 ### To call API commands you must provide:
 Property | Type | Description
@@ -69,8 +69,7 @@ Property | Type | Description
 --- | --- | ---
 id | String | Device type ID
 
-(#anchors-in-markdown)
-## removeDeviceType - Remove virtual device template
+## (#removeDeviceType) - Remove virtual device template
 ### IN:  parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
