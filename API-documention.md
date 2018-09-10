@@ -127,63 +127,71 @@ id |   | String | Device ID
 
 
 ## removeDevice - remove virtual device
-IN:  parameters :
-id               String[]   Array of device ID
+### IN:  parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+id | String[] | Array of device ID |
 
-OUT:
-id, result        Number    command id, command result[0-false,1-true]
-payload[]:
-message           String    Message
+### OUT: payload[]:
+Property | Type | Description
+--- | --- | ---
+message | String | Message
 
 
 ## listContactTypes - List defined contact types
-IN: parameters :
-contacttypes      String[]  Array of list contact types - OPTIONAL
+### IN: parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+contacttypes | String[] | Array of list contact types | YES
 
-OUT:
-id, result        Number    command id, command result[0-false,1-true]
-payload:
-name              String    Contact type description/name
-value             String    Contact type value ID
-id                String    Contact type ID
+### OUT: payload:
+Property | Type | Description
+--- | --- | ---
+name | String | Contact type description/name
+value | String | Contact type value ID
+id | String | Contact type ID
 
 
 ## listMessageTypes - List contact message types
-IN: parameters :
-msgtype           String[]  Contact message type - OPTIONAL
+### IN: parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+msgtype | String[] | Array of contact message type | YES
 
-OUT:
-id, result        Number    command id, command result[0-false,1-true]
-payload:
-name              String    Contact message type description
-value             String    Contact message type value ID
-id                String    Contact message type ID
+### OUT: payload:
+Property | Type | Description
+--- | --- | ---
+name | String | Contact message type description
+value | String | Contact message type value ID
+id | String | Contact message type ID
 
 
 ## listNodes - Get list of nodes
-IN:  none
+### IN:  none
 
-OUT: 
-id, result        Number    command id, command result[0-false,1-true]
-payload[] :
-networkid         String    node notwork id (1-255(OpenNode), MAC (ESP))
-type              String    node type (OpenNode / ESP)
-name              String    node firmware name
-version           String    node firmware version
-contacts          String[]  node contacts {id, type}
-id                String    node ID
+### OUT: payload[] :
+Property | Sub-property | Type | Description
+--- | --- | --- | ---
+networkid |   | String | node notwork id (1-255(OpenNode), MAC (ESP))
+type |   | String | node type (OpenNode / ESP)
+name |   | String | node firmware name
+version |   | String | node firmware version
+contacts[] |   | Array | Array of node contacts {id, type}
+|   | id | String | Contact ID
+|   | id | String | Contact type ID
+id |   | String | node ID
 
 
 ## updateGateway - update Gateway software from git repo
-IN: none
+### IN: none
 
-OUT:
-id, result        Number    command id, command result[0-false,1-true]
-payload:
-message           String    Status about GW update process
+### OUT: payload:
+Property | Type | Description
+--- | --- | ---
+message | String | Status about GW update process
+
 
 ## getDeviceValues - Get requested device latest values
-===============
 ###IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
