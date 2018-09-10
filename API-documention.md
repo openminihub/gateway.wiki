@@ -1,6 +1,6 @@
 # OpenMiniHub Gateway API
 List of API commands
-* [create an anchor](#removeDeviceType)
+* [removeDeviceType](#removeDeviceType)
 
 ### To call API commands you must provide:
 Property | Type | Description
@@ -64,7 +64,7 @@ Property | Type | Description | Optional?
 name | String | Virtual device name
 contacttype | String[] | Array of contact types
 
-OUT: payload :
+### OUT: payload :
 Property | Type | Description
 --- | --- | ---
 id | String | Device type ID
@@ -81,7 +81,7 @@ Property | Type | Description
 message | String | Message
 
 
-##listDeviceTypes - list availale virtual devices by contact type
+## listDeviceTypes - list availale virtual devices by contact type
 ### IN:  parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
@@ -198,12 +198,12 @@ message | String | Status about GW update process
 
 
 ## getDeviceValues - Get requested device latest values
-###IN: parameters :
+### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 device | String[] | Array of device ID | YES
 
-###OUT: payload[] :
+### OUT: payload[] :
 Property | Type | Description
 --- | --- | ---
 devicetypeid | String | Device type ID
