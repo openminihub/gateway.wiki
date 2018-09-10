@@ -1,12 +1,12 @@
 # OpenMiniHub Gateway API
-By default all IN has
+### To call API commands you must provide:
 Property | Type | Description
 --- | --- | ---
 ID | Number | Command ID
 CMD | String | Command name
 PARAMETERS | Array | List of parameters required for command
 
-Out has:
+### Command _OUTPUT_ will return:
 Property | Type | Description
 --- | --- | ---
 ID | Number | Command ID
