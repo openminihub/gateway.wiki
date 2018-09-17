@@ -110,7 +110,7 @@ type | Number | Device message type
 
 #### OUT: payload[] :
 Property | Sub-property | Type | Description | Optional?
---- | --- | --- | ---
+--- | --- | --- | --- | ---
 type |   | String | Node type (OpenNode / ESP)
 name |   | String | Node firmware name
 version |   | String | Node firmware version
