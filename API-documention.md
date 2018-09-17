@@ -57,23 +57,6 @@ Property | Type | Description
 message | String | Message
 
 
-## createDevice - Create virtual device from template
-### IN: parameters :
-Property | Sub-property |Type | Description | Optional?
---- | --- | --- | --- | ---
-devicetypeid |   | String | Device type ID
-name |   | String | Device name
-objectid |   | String | Object ID
-contact[] |
-|   | contacttype | String | Contact type
-|   | nodeid | String | Node ID
-|   | contactid | String | Node contact id
-
-### OUT: payload:
-Property | Type | Description
---- | --- | ---
-id | String | Device ID
-
 
 ## listDevices - list virtual devices
 ### IN: parameters :
@@ -253,4 +236,21 @@ Property | Type | Description
 name | String | Device name
 contacttype | String[] | Array of contact types in device
 id | String | Device type ID
+
+## createDevice - Create virtual device from template
+### IN: parameters :
+Property | Sub-property |Type | Description | Optional?
+--- | --- | --- | --- | ---
+devicetypeid |   | String | Device type ID
+name |   | String | Device name
+objectid |   | String | Object ID
+contact[] |
+|   | contacttype | String | Contact type
+|   | nodeid | String | Node ID
+|   | contactid | String | Node contact id
+
+### OUT: payload:
+Property | Type | Description
+--- | --- | ---
+id | String | Device ID
 
