@@ -132,27 +132,24 @@ message | String | Status about GW update process
 
 
 ## getDeviceValues - Get requested device latest values
-#### IN: parameters :
+#### IN: parameters[] :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
-device | String[] | Array of device ID | YES
+nodeid | String | Node ID | YES
+deviceid | Number | Device ID | YES
 
 #### OUT: payload[] :
-Property | Type | Description
---- | --- | ---
-devicetypeid | String | Device type ID
-objectid | String | Object ID
-nodeid | String | Node ID
-contactid | String | Contact id
-contacttype | String | Contact type
-msgtype | String | Message type id
-value | String | Message payload / value
-updated | String | Last update timestamp
-rssi | String | Signal strnegth
-id | String | Message ID
-
-
-
+Property | Sub-propery | Type | Description
+--- | --- | --- | ---
+nodeid |   | String | Node ID
+deviceid |   | Number | Device id
+devicetype |   | Number | Device type
+messages |   | Array[] | List of device messages
+|   | msgtype | Number | Message type
+|   | msgvalue | String | Message value
+|   | updated | Number | Last update timestamp
+|   | rssi | Number | Signal strnegth
+|   | id | String | Message ID
 
 
 getNodeContactValues
