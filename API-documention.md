@@ -109,7 +109,7 @@ type | Number | Device message type
 #### IN:  none
 
 #### OUT: payload[] :
-Property | Sub-property | Type | Description
+Property | Sub-property | Type | Description | Optional?
 --- | --- | --- | ---
 type |   | String | Node type (OpenNode / ESP)
 name |   | String | Node firmware name
@@ -117,8 +117,8 @@ version |   | String | Node firmware version
 devices[] |   | Array | Array of node devices
 |   | id | String | Device ID
 |   | type | String | Device type
-|   | name | String | Device name
-|   | objectid | String | Object ID where device is assigned
+|   | name | String | Device name | YES
+|   | objectid | String | Object ID where device is assigned | YES
 id |   | String | node ID
 
 
