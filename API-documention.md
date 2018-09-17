@@ -78,12 +78,12 @@ nodeid |   | Number | Node ID
 
 
 ## listDeviceTypes - List defined device types
-### IN: parameters :
+#### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 types | Number[] | Array of device types | YES
 
-### OUT: payload:
+#### OUT: payload:
 Property | Type | Description
 --- | --- | ---
 name | String | Device type description/name
@@ -92,12 +92,12 @@ type | Number | Device type
 
 
 ## listMessageTypes - List contact message types
-### IN: parameters :
+#### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 types | Number[] | Array of device message types | YES
 
-### OUT: payload:
+#### OUT: payload:
 Property | Type | Description
 --- | --- | ---
 name | String | Device message type description
@@ -106,9 +106,9 @@ type | Number | Device message type
 
 
 ## listNodes - Get list of nodes
-### IN:  none
+#### IN:  none
 
-### OUT: payload[] :
+#### OUT: payload[] :
 Property | Sub-property | Type | Description
 --- | --- | --- | ---
 type |   | String | Node type (OpenNode / ESP)
@@ -123,21 +123,21 @@ id |   | String | node ID
 
 
 ## updateGateway - update Gateway software from git repo
-### IN: none
+#### IN: none
 
-### OUT: payload:
+#### OUT: payload:
 Property | Type | Description
 --- | --- | ---
 message | String | Status about GW update process
 
 
 ## getDeviceValues - Get requested device latest values
-### IN: parameters :
+#### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 device | String[] | Array of device ID | YES
 
-### OUT: payload[] :
+#### OUT: payload[] :
 Property | Type | Description
 --- | --- | ---
 devicetypeid | String | Device type ID
