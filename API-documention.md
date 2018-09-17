@@ -31,12 +31,12 @@ id | String | Object ID
 
 
 ## listObjects - List the Places
-### IN:  parameters :
+#### IN:  parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 parentid | String[] | Array of parent object ID | YES
 
-### OUT: payload[] :
+#### OUT: payload[] :
 Property | Type | Description
 --- | --- | ---
 name | String | Object name
@@ -46,47 +46,35 @@ id | String | Object ID
 
 
 ## removeObject - Remove the Place
-### IN:  parameters :
+#### IN:  parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 id | String[] | Array of object ID to remove
 
-### OUT: payload :
+#### OUT: payload :
 Property | Type | Description
 --- | --- | ---
 message | String | Message
 
 
 
-## listDevices - list virtual devices
-### IN: parameters :
+## listDevices - list devices
+#### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
-devicetypeid | String[] | Array of device type ID | YES
-objectid | String[] | Array of object ID | YES
-contacttype | String[] | Array of contact type | YES
+devicetype | Number[] | Array of device types | YES
+objectid | String[] | Array of object ID / "null" to get not assigned nodes | YES
 
-### OUT: payload[]:
-Property | Sub-property |Type | Description
---- | --- | --- | ---
-name |   | String | Virtual device name
-contact[] |
-|   | contacttype | String | Contact type
-|   | nodeid | String | Node ID
-|   | contactid | String | Node contact id
-id |   | String | Device ID
+#### OUT: payload[]:
+Property | Sub-property |Type | Description | Optional?
+--- | --- | --- | --- | ---
+id |   | Number | Device id in node
+type |   | Number | Device type
+name |   | String | Device name | YES
+objectid |   | String | Object ID where device is assigned | YES
+nodeid |   | Number | Node ID
 
 
-## removeDevice - remove virtual device
-### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-id | String[] | Array of device ID |
-
-### OUT: payload[]:
-Property | Type | Description
---- | --- | ---
-message | String | Message
 
 
 ## listContactTypes - List defined contact types
@@ -254,3 +242,13 @@ Property | Type | Description
 --- | --- | ---
 id | String | Device ID
 
+## removeDevice - remove virtual device
+### IN:  parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+id | String[] | Array of device ID |
+
+### OUT: payload[]:
+Property | Type | Description
+--- | --- | ---
+message | String | Message
