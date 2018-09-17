@@ -72,7 +72,7 @@ id |   | Number | Device id in node
 type |   | Number | Device type
 name |   | String | Device name | YES
 objectid |   | String | Object ID where device is assigned | YES
-nodeid |   | Number | Node ID
+nodeid |   | String | Node ID
 
 
 
