@@ -63,7 +63,7 @@ message | String | Message
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 devicetype | Number[] | Array of device types | YES
-objectid | String[] | Array of object ID / "null" to get not assigned nodes | YES
+objectid | String[] | Array of object ID / __null__ - to get not assigned nodes | YES
 
 #### OUT: payload[]:
 Property | Sub-property |Type | Description | Optional?
@@ -77,32 +77,32 @@ nodeid |   | Number | Node ID
 
 
 
-## listContactTypes - List defined contact types
+## listDeviceTypes - List defined device types
 ### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
-contacttypes | String[] | Array of list contact types | YES
+types | Number[] | Array of device types | YES
 
 ### OUT: payload:
 Property | Type | Description
 --- | --- | ---
-name | String | Contact type description/name
-value | String | Contact type value ID
-id | String | Contact type ID
+name | String | Device type description/name
+value | String | Device type value definition
+type | Number | Device type
 
 
 ## listMessageTypes - List contact message types
 ### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
-msgtype | String[] | Array of contact message type | YES
+types | Number[] | Array of device message types | YES
 
 ### OUT: payload:
 Property | Type | Description
 --- | --- | ---
-name | String | Contact message type description
-value | String | Contact message type value ID
-id | String | Contact message type ID
+name | String | Device message type description
+value | String | Device message type value definition
+type | Number | Device message type
 
 
 ## listNodes - Get list of nodes
@@ -111,13 +111,14 @@ id | String | Contact message type ID
 ### OUT: payload[] :
 Property | Sub-property | Type | Description
 --- | --- | --- | ---
-networkid |   | String | node notwork id (1-255(OpenNode), MAC (ESP))
-type |   | String | node type (OpenNode / ESP)
-name |   | String | node firmware name
-version |   | String | node firmware version
-contacts[] |   | Array | Array of node contacts {id, type}
-|   | id | String | Contact ID
-|   | id | String | Contact type ID
+type |   | String | Node type (OpenNode / ESP)
+name |   | String | Node firmware name
+version |   | String | Node firmware version
+devices[] |   | Array | Array of node devices
+|   | id | String | Device ID
+|   | type | String | Device type
+|   | name | String | Device name
+|   | objectid | String | Object ID where device is assigned
 id |   | String | node ID
 
 
