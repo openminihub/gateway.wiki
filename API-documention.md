@@ -57,44 +57,6 @@ Property | Type | Description
 message | String | Message
 
 
-## createDeviceType - create virtual device
-### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-name | String | Virtual device name
-contacttype | String[] | Array of contact types
-
-### OUT: payload :
-Property | Type | Description
---- | --- | ---
-id | String | Device type ID
-
-## removeDeviceType - Remove virtual device template
-### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-id | String[] | Array of device type ID
-
-### OUT: payload :
-Property | Type | Description
---- | --- | ---
-message | String | Message
-
-
-## listDeviceTypes - list availale virtual devices by contact type
-### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-contacttype | String[] | Array of list contact types | YES
-
-### OUT: payload:
-Property | Type | Description
---- | --- | ---
-name | String | Device name
-contacttype | String[] | Array of contact types in device
-id | String | Device type ID
-
-
 ## createDevice - Create virtual device from template
 ### IN: parameters :
 Property | Sub-property |Type | Description | Optional?
@@ -254,3 +216,41 @@ listNodesForObject - use listObjects
 ==================
 IN:  parameters : { object }
 OUT: payload : { nodes: [] }
+
+## createDeviceType - create virtual device
+### IN:  parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+name | String | Virtual device name
+contacttype | String[] | Array of contact types
+
+### OUT: payload :
+Property | Type | Description
+--- | --- | ---
+id | String | Device type ID
+
+## removeDeviceType - Remove virtual device template
+### IN:  parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+id | String[] | Array of device type ID
+
+### OUT: payload :
+Property | Type | Description
+--- | --- | ---
+message | String | Message
+
+
+## listDeviceTypes - list availale virtual devices by contact type
+### IN:  parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+contacttype | String[] | Array of list contact types | YES
+
+### OUT: payload:
+Property | Type | Description
+--- | --- | ---
+name | String | Device name
+contacttype | String[] | Array of contact types in device
+id | String | Device type ID
+
