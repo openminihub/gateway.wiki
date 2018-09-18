@@ -1,5 +1,6 @@
 # OpenMiniHub Gateway API
 List of API commands
+* [createObject](createobject-\--create-the-new-place) - Create the new Place
 * [removeObject](#removeobject-\--remove-the-place) - Remove the place
 
 ### To call API commands you must provide:
