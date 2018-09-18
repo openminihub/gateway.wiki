@@ -1,6 +1,6 @@
 # OpenMiniHub Gateway API
 List of API commands
-* [removeObject](#removeObject-Remove-the-Place)
+* [removeObject](#removeobject-remove-the-place)
 
 ### To call API commands you must provide:
 Property | Type | Description
