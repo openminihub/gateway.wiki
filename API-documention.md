@@ -5,15 +5,15 @@ List of API commands
 ### To call API commands you must provide:
 Property | Type | Description
 --- | --- | ---
-ID | Number | Command ID
+ID | Integer | Command ID
 CMD | String | Command name
 PARAMETERS | Array | List of parameters required for command
 
 ### Command _OUTPUT_ will return:
 Property | Type | Description
 --- | --- | ---
-ID | Number | Command ID
-RESULT | NUMBER | Command result [0-false,1-true]
+ID | Integer | Command ID
+RESULT | Integer | Command result [0-false,1-true]
 PAYLOAD | Array | List of payload
 
 
@@ -62,14 +62,14 @@ message | String | Message
 #### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
-devicetype | Number[] | Array of device types | YES
+devicetype | Integer[] | Array of device types | YES
 objectid | String[] | Array of object ID / __null__ - to get not assigned nodes | YES
 
 #### OUT: payload[]:
 Property | Sub-property |Type | Description | Optional?
 --- | --- | --- | --- | ---
-id |   | Number | Device id in node
-type |   | Number | Device type
+id |   | Integer | Device id in node
+type |   | Integer | Device type
 name |   | String | Device name | YES
 objectid |   | String | Object ID where device is assigned | YES
 nodeid |   | String | Node ID
@@ -81,28 +81,28 @@ nodeid |   | String | Node ID
 #### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
-types | Number[] | Array of device types | YES
+types | Integer[] | Array of device types | YES
 
 #### OUT: payload:
 Property | Type | Description
 --- | --- | ---
 name | String | Device type description/name
 value | String | Device type value definition
-type | Number | Device type
+type | Integer | Device type
 
 
 ## listMessageTypes - List contact message types
 #### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
-types | Number[] | Array of device message types | YES
+types | Integer[] | Array of device message types | YES
 
 #### OUT: payload:
 Property | Type | Description
 --- | --- | ---
 name | String | Device message type description
 value | String | Device message type value definition
-type | Number | Device message type
+type | Integer | Device message type
 
 
 ## listNodes - Get list of nodes
@@ -136,19 +136,19 @@ message | String | Status about GW update process
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 nodeid | String | Node ID | YES
-deviceid | Number | Device ID | YES
+deviceid | Integer | Device ID | YES
 
 #### OUT: payload[] :
 Property | Sub-propery | Type | Description
 --- | --- | --- | ---
 nodeid |   | String | Node ID
-deviceid |   | Number | Device id
-devicetype |   | Number | Device type
+deviceid |   | Integer | Device id
+devicetype |   | Integer | Device type
 messages |   | Array[] | List of device messages
-|   | msgtype | Number | Message type
+|   | msgtype | Integer | Message type
 |   | msgvalue | String | Message value
-|   | updated | Number | Last update timestamp
-|   | rssi | Number | Signal strnegth
+|   | updated | Integer | Last update timestamp
+|   | rssi | Integer | Signal strnegth
 |   | id | String | Message ID
 
 
