@@ -156,7 +156,7 @@ deviceid |   | Integer | Device id
 devicetype |   | Integer | Device type
 messages |   | Array[] | List of device messages
 |   | msgtype | Integer | Message type
-|   | msgvalue | String | Message value
+|   | msgvalue | String<br/>Float | Message value. Type is changing depending on value
 |   | updated | Integer | Last update timestamp
 |   | rssi | Integer | Signal strnegth
 |   | id | String | Message ID
