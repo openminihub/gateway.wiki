@@ -2,6 +2,15 @@
 List of API commands
 * [createObject](#createobject-\--create-the-new-place) - Create the new Place
 * [removeObject](#removeobject-\--remove-the-place) - Remove the place
+* [listObjects](#listobjects-\--list-the-places) - List the Places
+* [listDevices](#listdevices-\--list-devices) - List Devices
+* [listDeviceTypes](#listdevicetypes-\--list-defined-device-types) - List defined device types
+* [listMessageTypes](#listmessagetypes-\--list-device-message-types) - List device message types
+* [listNodes](#listnodes-\--get-list-of-nodes) - Get list of nodes
+* [updateGateway](#updategateway-\--update-gateway-software-from-git-repo) - update Gateway software from git repo
+* [getDeviceValues](#getdevicevalues-\--Get-requested-device-latest-values) - Get requested device latest values
+* [attachDeviceToObject](#attachdevicetoobject-\--attach-the-device-to-the-place) - Attach the device to the Place
+* [detachDeviceFromObject](#detachdevicefromobject-\--detach-the-device-from-the-place) - Detach the device from the Place
 
 ### To call API commands you must provide:
 Property | Type | Description
@@ -92,7 +101,7 @@ value | String | Device type value definition
 type | Integer | Device type
 
 
-## listMessageTypes - List contact message types
+## listMessageTypes - List device message types
 #### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
@@ -152,6 +161,31 @@ messages |   | Array[] | List of device messages
 |   | rssi | Integer | Signal strnegth
 |   | id | String | Message ID
 
+## attachDeviceToObject - Attach the device to the Place
+#### IN: parameters[] :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+nodeid | String | Node ID | YES
+deviceid | Integer | Device ID | YES
+objectid | String | Object ID | YES
+
+#### OUT: payload:
+Property | Type | Description
+--- | --- | ---
+message | String | Status about device attaching to place
+
+## detachDeviceFromObject - Detach the device from the Place
+#### IN: parameters[] :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+nodeid | String | Node ID | YES
+deviceid | Integer | Device ID | YES
+
+#### OUT: payload:
+Property | Type | Description
+--- | --- | ---
+message | String | Status about device detaching fromo place
+
 
 getNodeContactValues
 ====================
@@ -167,11 +201,6 @@ listUnusedDevices - Get list of unassigned devices
 =================
 IN:  none
 OUT: id, result, payload:[{ device, name, messages:[], object, id }]
-
-attachDeviceToObject - Attach the device to the Place
-====================
-IN:  parameters : { object, device }
-OUT: id, result, payload:[{ message }]
 
 ==============================
 ========== OBSOLETE ==========
