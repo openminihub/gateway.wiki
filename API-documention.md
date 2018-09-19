@@ -64,7 +64,7 @@ message | String | Message
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 devicetype | Integer[] | Array of device types | YES
-objectid | String[] | Array of object ID / __null__ - to get not assigned nodes | YES
+objectid | String[] | Array of object ID <br/>__null__ - to get not assigned devices <br/> __"all"__ - to get all assigned devices | YES
 
 #### OUT: payload[]:
 Property | Sub-property |Type | Description | Optional?
