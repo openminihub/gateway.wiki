@@ -1,16 +1,16 @@
 # OpenMiniHub Gateway API
 List of API commands
-* [createObject](#createobject-\--create-the-new-place) - Create the new Place
-* [removeObject](#removeobject-\--remove-the-place) - Remove the place
-* [listObjects](#listobjects-\--list-the-places) - List the Places
+* [createPlace](#createplace-\--create-the-new-place) - Create the new Place
+* [removePlace](#removeplace-\--remove-the-place) - Delete the place
+* [listPlaces](#listplaces-\--list-the-places) - List the Places
 * [listDevices](#listdevices-\--list-devices) - List Devices
 * [listDeviceTypes](#listdevicetypes-\--list-defined-device-types) - List defined device types
 * [listMessageTypes](#listmessagetypes-\--list-device-message-types) - List device message types
 * [listNodes](#listnodes-\--get-list-of-nodes) - Get list of nodes
 * [updateGateway](#updategateway-\--update-gateway-software-from-git-repo) - update Gateway software from git repo
 * [getDeviceValues](#getdevicevalues-\--get-requested-device-latest-values) - Get requested device latest values
-* [attachDeviceToObject](#attachdevicetoobject-\--attach-the-device-to-the-place) - Attach the device to the Place
-* [detachDeviceFromObject](#detachdevicefromobject-\--detach-the-device-from-the-place) - Detach the device from the Place
+* [attachDeviceToPlace](#attachdevicetoobject-\--attach-the-device-to-the-place) - Attach the device to the Place
+* [detachDeviceFromPlace](#detachdevicefromobject-\--detach-the-device-from-the-place) - Detach the device from the Place
 
 ### To call API commands you must provide:
 Property | Type | Description
@@ -27,39 +27,39 @@ RESULT | Integer | Command result [0-false,1-true]
 PAYLOAD | Array | List of payload
 
 
-## createObject - Create the new Place
+## createPlace - Create the new Place
 #### IN:  parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 name | String | Object name
-parentid | String | Parent object ID | YES
+parentid | String | Parent place ID | YES
 
 #### OUT: payload :
 Property | Type | Description
 --- | --- | ---
-id | String | Object ID
+id | String | Place ID
 
 
-## listObjects - List the Places
+## listPlaces - List the Places
 #### IN:  parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
-parentid | String[] | Array of parent object ID | YES
+parentid | String[] | Array of parent place ID | YES
 
 #### OUT: payload[] :
 Property | Type | Description
 --- | --- | ---
 name | String | Object name
-parentid | String | Parent object ID
+parentid | String | Parent place ID
 devices | String[] | Array of devices ID attached to place
-id | String | Object ID
+id | String | Place ID
 
 
-## removeObject - Remove the Place
+## removePlace - Remove the Place
 #### IN:  parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
-id | String[] | Array of object ID to remove
+id | String[] | Array of place ID to remove
 
 #### OUT: payload :
 Property | Type | Description
@@ -73,7 +73,7 @@ message | String | Message
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 devicetype | Integer[] | Array of device types | YES
-objectid | String[] | Array of object ID <br/>__null__ - to get not assigned devices <br/> __"all"__ - to get all assigned devices | YES
+placeid | String[] | Array of place ID <br/>__null__ - to get not assigned devices <br/> __"all"__ - to get all assigned devices | YES
 
 #### OUT: payload[]:
 Property | Sub-property |Type | Description | Optional?
@@ -81,7 +81,7 @@ Property | Sub-property |Type | Description | Optional?
 id |   | Integer | Device id in node
 type |   | Integer | Device type
 name |   | String | Device name | YES
-objectid |   | String | Object ID where device is assigned | YES
+placeid |   | String | Place ID where device is assigned | YES
 nodeid |   | String | Node ID
 
 
@@ -128,7 +128,7 @@ devices[] |   | Array | Array of node devices
 |   | id | String | Device ID
 |   | type | String | Device type
 |   | name | String | Device name | YES
-|   | objectid | String | Object ID where device is assigned | YES
+|   | placeid | String | Place ID where device is assigned | YES
 id |   | String | node ID
 
 
@@ -167,7 +167,7 @@ Property | Type | Description | Optional?
 --- | --- | --- | ---
 nodeid | String | Node ID | YES
 deviceid | Integer | Device ID | YES
-objectid | String | Object ID | YES
+placeid | String | Place ID | YES
 
 #### OUT: payload:
 Property | Type | Description
@@ -187,24 +187,25 @@ Property | Type | Description
 message | String | Status about device detaching fromo place
 
 
-getNodeContactValues
-====================
-IN:  parameters : { nodes:[] }
-OUT: payload:[{ node, contact, type, message, value, updated, rssi, id }]
-
 subscribeDevices - Subscribe for device messages
 ================
 IN: parameters : { devices:[]? }
 OUT: id, result, payload:[ message ]
+
+
+==============================
+========== OBSOLETE ==========
+==============================
 
 listUnusedDevices - Get list of unassigned devices
 =================
 IN:  none
 OUT: id, result, payload:[{ device, name, messages:[], object, id }]
 
-==============================
-========== OBSOLETE ==========
-==============================
+getNodeContactValues
+====================
+IN:  parameters : { nodes:[] }
+OUT: payload:[{ node, contact, type, message, value, updated, rssi, id }]
 
 getNodeContacts - use getNodeContactValues
 ===============
