@@ -9,8 +9,8 @@ List of API commands
 * [listNodes](#listnodes-\--get-list-of-nodes) - Get list of nodes
 * [updateGateway](#updategateway-\--update-gateway-software-from-git-repo) - update Gateway software from git repo
 * [getDeviceValues](#getdevicevalues-\--get-requested-device-latest-values) - Get requested device latest values
-* [attachDeviceToPlace](#attachdevicetoobject-\--attach-the-device-to-the-place) - Attach the device to the Place
-* [detachDeviceFromPlace](#detachdevicefromobject-\--detach-the-device-from-the-place) - Detach the device from the Place
+* [attachDeviceToPlace](#attachdevicetoplace-\--attach-the-device-to-the-place) - Attach the device to the Place
+* [detachDeviceFromPlace](#detachdevicefromplace-\--detach-the-device-from-the-place) - Detach the device from the Place
 
 ### To call API commands you must provide:
 Property | Type | Description
@@ -31,7 +31,7 @@ PAYLOAD | Array | List of payload
 #### IN:  parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
-name | String | Object name
+name | String | Place name
 parentid | String | Parent place ID | YES
 
 #### OUT: payload :
@@ -49,7 +49,7 @@ parentid | String[] | Array of parent place ID | YES
 #### OUT: payload[] :
 Property | Type | Description
 --- | --- | ---
-name | String | Object name
+name | String | Place name
 parentid | String | Parent place ID
 devices | String[] | Array of devices ID attached to place
 id | String | Place ID
@@ -161,7 +161,7 @@ messages |   | Array[] | List of device messages
 |   | rssi | Integer | Signal strnegth
 |   | id | String | Message ID
 
-## attachDeviceToObject - Attach the device to the Place
+## attachDeviceToPlace - Attach the device to the Place
 #### IN: parameters[] :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
@@ -174,7 +174,7 @@ Property | Type | Description
 --- | --- | ---
 message | String | Status about device attaching to place
 
-## detachDeviceFromObject - Detach the device from the Place
+## detachDeviceFromPlace - Detach the device from the Place
 #### IN: parameters[] :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
