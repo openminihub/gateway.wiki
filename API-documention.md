@@ -8,7 +8,7 @@ List of API commands
 * [listMessageTypes](#listmessagetypes-\--list-device-message-types) - List device message types
 * [listNodes](#listnodes-\--get-list-of-nodes) - Get list of nodes
 * [updateGateway](#updategateway-\--update-gateway-software-from-git-repo) - update Gateway software from git repo
-* [getDeviceValues](#getdevicevalues-\--Get-requested-device-latest-values) - Get requested device latest values
+* [getDeviceValues](#getdevicevalues-\--get-requested-device-latest-values) - Get requested device latest values
 * [attachDeviceToObject](#attachdevicetoobject-\--attach-the-device-to-the-place) - Attach the device to the Place
 * [detachDeviceFromObject](#detachdevicefromobject-\--detach-the-device-from-the-place) - Detach the device from the Place
 
