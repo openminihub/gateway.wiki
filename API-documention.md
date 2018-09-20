@@ -11,6 +11,7 @@ List of API commands
 * [getDeviceValues](#getdevicevalues-\--get-requested-device-latest-values) - Get requested device latest values
 * [attachDeviceToPlace](#attachdevicetoplace-\--attach-the-device-to-the-place) - Attach the device to the Place
 * [detachDeviceFromPlace](#detachdevicefromplace-\--detach-the-device-from-the-place) - Detach the device from the Place
+* [subscribeForDeviceMessages](#subscribefordevicemessages-\--subscribe-for-device-messages) - Subscribe for device messages
 
 ### To call API commands you must provide:
 Property | Type | Description
@@ -162,7 +163,7 @@ messages |   | Array[] | List of device messages
 |   | id | String | Message ID
 
 ## attachDeviceToPlace - Attach the device to the Place
-#### IN: parameters[] :
+#### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 nodeid | String | Node ID | YES
@@ -175,7 +176,7 @@ Property | Type | Description
 message | String | Status about device attaching to place
 
 ## detachDeviceFromPlace - Detach the device from the Place
-#### IN: parameters[] :
+#### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 nodeid | String | Node ID | YES
@@ -187,10 +188,17 @@ Property | Type | Description
 message | String | Status about device detaching fromo place
 
 
-subscribeDevices - Subscribe for device messages
-================
-IN: parameters : { devices:[]? }
-OUT: id, result, payload:[ message ]
+## subscribeForDeviceMessages - Subscribe for device messages
+#### IN: parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+nodeid | String | Node ID | YES
+deviceid | Integer | Device ID | YES
+
+#### OUT: payload:
+Property | Type | Description
+--- | --- | ---
+message | String | Status about device detaching fromo place
 
 
 ==============================
