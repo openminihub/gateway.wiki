@@ -12,6 +12,7 @@ List of API commands
 * [attachDeviceToPlace](#attachdevicetoplace-\--attach-the-device-to-the-place) - Attach the device to the Place
 * [detachDeviceFromPlace](#detachdevicefromplace-\--detach-the-device-from-the-place) - Detach the device from the Place
 * [subscribeForDeviceMessages](#subscribefordevicemessages-\--subscribe-for-device-messages) - Subscribe for device messages
+* [listSubscribedDevices](#listsubscribeddevices-\--list-subscribed-devices) - List subscribed devices
 
 ### To call API commands you must provide:
 Property | Type | Description
@@ -200,6 +201,16 @@ Property | Type | Description
 --- | --- | ---
 message | String | Status about device detaching fromo place
 
+
+## listSubscribedDevices - List subscribed devices
+#### IN: parameters[] :
+None
+
+#### OUT: payload[] :
+Property | Sub-propery | Type | Description
+--- | --- | --- | ---
+nodeid |   | String | Node ID
+deviceid |   | Integer | Device ID
 
 ==============================
 ========== OBSOLETE ==========
