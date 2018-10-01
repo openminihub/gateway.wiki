@@ -165,7 +165,7 @@ messages |   | Array[] | List of device messages
 |   | rssi | Integer | Signal strnegth
 |   | id | String | Message ID
 
-## getDeviceValues - Get requested device latest values
+## setDeviceValue - Set device value
 #### IN: parameters[] :
 Property | Type | Description
 --- | --- | ---
