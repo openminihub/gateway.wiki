@@ -9,6 +9,7 @@ List of API commands
 * [listNodes](#listnodes-\--get-list-of-nodes) - Get list of nodes
 * [updateGateway](#updategateway-\--update-gateway-software-from-git-repo) - update Gateway software from git repo
 * [getDeviceValues](#getdevicevalues-\--get-requested-device-latest-values) - Get requested device latest values
+* [setDeviceValue](#setdevicevalue-\--set-device-value) - Set device value
 * [attachDeviceToPlace](#attachdevicetoplace-\--attach-the-device-to-the-place) - Attach the device to the Place
 * [detachDeviceFromPlace](#detachdevicefromplace-\--detach-the-device-from-the-place) - Detach the device from the Place
 * [subscribeForDeviceMessages](#subscribefordevicemessages-\--subscribe-for-device-messages) - Subscribe for device messages
@@ -158,10 +159,28 @@ deviceid |   | Integer | Device id
 devicetype |   | Integer | Device type
 messages |   | Array[] | List of device messages
 |   | msgtype | Integer | Message type
-|   | msgvalue | String<br/>Float | Message value. Type is changing depending on value
+|   | msgvalue | Float | Message value
+|   | msgdata | String | Message data
 |   | updated | Integer | Last update timestamp
 |   | rssi | Integer | Signal strnegth
 |   | id | String | Message ID
+
+## getDeviceValues - Get requested device latest values
+#### IN: parameters[] :
+Property | Type | Description
+--- | --- | ---
+nodeid | String | Node ID
+deviceid | Integer | Device id
+devicetype | Integer | Device type
+msgtype | Integer | Message type
+msgvalue | Float | Message value
+msgdata | String | Message data
+
+#### OUT: payload:
+Property | Type | Description
+--- | --- | ---
+message | String | Status about device attaching to place
+
 
 ## attachDeviceToPlace - Attach the device to the Place
 #### IN: parameters :
