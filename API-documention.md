@@ -214,6 +214,7 @@ Property | Type | Description | Optional?
 --- | --- | --- | ---
 nodeid | String | Node ID | YES
 deviceid | Integer | Device ID | YES
+disable | Boolean | Disable subscription for specified devices | YES
 
 #### OUT: payload:
 Property | Type | Description
