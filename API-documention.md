@@ -2,6 +2,7 @@
 List of API commands
 * [createPlace](#createplace-\--create-the-new-place) - Create the new Place
 * [removePlace](#removeplace-\--remove-the-place) - Delete the place
+* [renamePlace](#renameplace-\--rename-the-place) - Rename the place
 * [listPlaces](#listplaces-\--list-the-places) - List the Places
 * [listDevices](#listdevices-\--list-devices) - List Devices
 * [listDeviceTypes](#listdevicetypes-\--list-defined-device-types) - List defined device types
@@ -14,6 +15,7 @@ List of API commands
 * [detachDeviceFromPlace](#detachdevicefromplace-\--detach-the-device-from-the-place) - Detach the device from the Place
 * [subscribeForDeviceMessages](#subscribefordevicemessages-\--subscribe-for-device-messages) - Subscribe for device messages
 * [listSubscribedDevices](#listsubscribeddevices-\--list-subscribed-devices) - List subscribed devices
+* [getNodeUpdateVersion](#getnodeupdateversion-\--get-node-newest-available-firmware-version) - Get node newest available firmware version
 
 ### To call API commands you must provide:
 Property | Type | Description
@@ -69,6 +71,17 @@ Property | Type | Description
 --- | --- | ---
 message | String | Message
 
+## renamePlace - Rename the Place
+#### IN:  parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+id | String[] | Array of place ID to remove
+name | String | Place name
+
+#### OUT: payload :
+Property | Type | Description
+--- | --- | ---
+message | String | Message
 
 
 ## listDevices - list devices
@@ -231,6 +244,18 @@ Property | Sub-propery | Type | Description
 --- | --- | --- | ---
 nodeid |   | String | Node ID
 deviceid |   | Integer | Device ID
+
+## getNodeUpdateVersion - Get node newest available firmware version
+#### IN: parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+nodeid | String | Node ID | YES
+
+#### OUT: payload[] :
+Property | Sub-propery | Type | Description
+--- | --- | --- | ---
+version |   | String | Version available for update ("0" if no update available)
+
 
 ==============================
 ========== OBSOLETE ==========
