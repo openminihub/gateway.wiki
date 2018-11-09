@@ -16,6 +16,7 @@ List of API commands
 * [subscribeForDeviceMessages](#subscribefordevicemessages-\--subscribe-for-device-messages) - Subscribe for device messages
 * [listSubscribedDevices](#listsubscribeddevices-\--list-subscribed-devices) - List subscribed devices
 * [getNodeUpdateVersion](#getnodeupdateversion-\--get-node-newest-available-firmware-version) - Get node newest available firmware version
+* [nodeUpdate](#nodeupdate-\--update-node-with-newest-available-firmware-version) - Update node with newest available firmware version
 
 ### To call API commands you must provide:
 Property | Type | Description
@@ -255,6 +256,17 @@ nodeid | String | Node ID | YES
 Property | Sub-propery | Type | Description
 --- | --- | --- | ---
 version |   | String | Version available for update ("0" if no update available)
+
+## nodeUpdate - Update node with newest available firmware version
+#### IN: parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+nodeid | String | Node ID | YES
+
+#### OUT: payload[] :
+Property | Sub-propery | Type | Description
+--- | --- | --- | ---
+message |   | String | Information about firmware update
 
 
 ==============================
