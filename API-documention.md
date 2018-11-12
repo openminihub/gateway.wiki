@@ -277,8 +277,8 @@ None
 #### OUT: payload[] :
 Property | Sub-propery | Type | Description
 --- | --- | --- | ---
-gw |   | Boolena | Does GW has an update
-opennode |   | String | List of OpenNodes having an update
+gw |   | Boolean | Does GW has an update
+opennode |  Array |   | List of OpenNodes having an update
 |   | name | String | OpenNode name
 |   | version | String | Version available for update
 log |   | String | Change log for update
