@@ -17,6 +17,7 @@ List of API commands
 * [listSubscribedDevices](#listsubscribeddevices-\--list-subscribed-devices) - List subscribed devices
 * [getNodeUpdateVersion](#getnodeupdateversion-\--get-node-newest-available-firmware-version) - Get node newest available firmware version
 * [nodeUpdate](#nodeupdate-\--update-node-with-newest-available-firmware-version) - Update node with newest available firmware version
+* [getUpdateInfo](#getupdateinfo-\--get-update-information) - Get update information
 
 ### To call API commands you must provide:
 Property | Type | Description
@@ -233,7 +234,7 @@ disable | Boolean | Disable subscription for specified devices | YES
 #### OUT: payload:
 Property | Type | Description
 --- | --- | ---
-message | String | Status about device detaching fromo place
+message | String | Status about device detaching from place
 
 
 ## listSubscribedDevices - List subscribed devices
@@ -267,6 +268,20 @@ nodeid | String | Node ID | YES
 Property | Sub-propery | Type | Description
 --- | --- | --- | ---
 message |   | String | Information about firmware update
+
+
+## getUpdateInfo - Get update information
+#### IN: parameters[] :
+None
+
+#### OUT: payload[] :
+Property | Sub-propery | Type | Description
+--- | --- | --- | ---
+gw |   | Boolena | Does GW has an update
+opennode |   | String | List of OpenNodes having an update
+ | name | String | OpenNode name
+ | version | String | Version available for update
+log |   | String | Change log for update
 
 
 ==============================
