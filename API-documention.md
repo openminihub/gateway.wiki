@@ -279,8 +279,8 @@ Property | Sub-propery | Type | Description
 --- | --- | --- | ---
 gw |   | Boolena | Does GW has an update
 opennode |   | String | List of OpenNodes having an update
- | name | String | OpenNode name
- | version | String | Version available for update
+|   | name | String | OpenNode name
+|   | version | String | Version available for update
 log |   | String | Change log for update
 
 
