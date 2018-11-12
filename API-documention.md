@@ -9,6 +9,7 @@ List of API commands
 * [listMessageTypes](#listmessagetypes-\--list-device-message-types) - List device message types
 * [listNodes](#listnodes-\--get-list-of-nodes) - Get list of nodes
 * [updateGateway](#updategateway-\--update-gateway-software-from-git-repo) - update Gateway software from git repo
+* [controlGateway](#controlgateway-\--execute-command-on-gateway) - Execute command on gateway
 * [getDeviceValues](#getdevicevalues-\--get-requested-device-latest-values) - Get requested device latest values
 * [setDeviceValue](#setdevicevalue-\--set-device-value) - Set device value
 * [attachDeviceToPlace](#attachdevicetoplace-\--attach-the-device-to-the-place) - Attach the device to the Place
@@ -157,6 +158,18 @@ id |   | String | node ID
 Property | Type | Description
 --- | --- | ---
 message | String | Status about GW update process
+
+## controlGateway - Execute command on gateway
+#### IN: parameters[] :
+Property | Type | Description
+--- | --- | ---
+sudo | Boolean | Use 'sudo'
+cmd | String | Command to execute
+
+#### OUT: payload:
+Property | Type | Description
+--- | --- | ---
+message | String | Status about executed command
 
 
 ## getDeviceValues - Get requested device latest values
