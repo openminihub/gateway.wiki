@@ -11,6 +11,7 @@ List of API commands
 * [updateGateway](#updategateway-\--update-gateway-software-from-git-repo) - update Gateway software from git repo
 * [controlGateway](#controlgateway-\--execute-command-on-gateway) - Execute command on gateway
 * [getDeviceValues](#getdevicevalues-\--get-requested-device-latest-values) - Get requested device latest values
+* [getDeviceValueHistory](#getdevicevaluehistory-\--get-device-value-history) - Get requested device value history
 * [setDeviceValue](#setdevicevalue-\--set-device-value) - Set device value
 * [attachDeviceToPlace](#attachdevicetoplace-\--attach-the-device-to-the-place) - Attach the device to the Place
 * [detachDeviceFromPlace](#detachdevicefromplace-\--detach-the-device-from-the-place) - Detach the device from the Place
@@ -192,6 +193,22 @@ messages |   | Array[] | List of device messages
 |   | updated | Integer | Last update timestamp
 |   | rssi | Integer | Signal strnegth
 |   | id | String | Message ID
+
+## getDeviceValueHistory - Get device value history)
+#### IN: parameters[] :
+Property | Type | Description
+--- | --- | ---
+nodeid | String | Node ID
+deviceid | Integer | Device id
+msgtype | Integer | Message type
+offsetfrom | String | Offset (0, 1m, 1h, 1d, 1w, ...)
+offsetto | String | Offset (0, 1m, 1h, 1d, 1w, ...)
+
+#### OUT: payload []:
+Property | Type | Description
+--- | --- | ---
+time | Time | Unix timestamp
+msgvalue | Float | Requested device message value
 
 ## setDeviceValue - Set device value
 #### IN: parameters[] :
