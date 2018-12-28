@@ -195,7 +195,7 @@ messages |   | Array[] | List of device messages
 |   | id | String | Message ID
 
 ## getDeviceValueHistory - Get device value history)
-#### IN: parameters[] :
+#### IN: parameters :
 Property | Type | Description
 --- | --- | ---
 nodeid | String | Node ID
