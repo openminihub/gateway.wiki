@@ -196,13 +196,14 @@ messages |   | Array[] | List of device messages
 
 ## getDeviceValueHistory - Get device value history)
 #### IN: parameters :
-Property | Type | Description
---- | --- | ---
+Property | Type | Description | Optional
+--- | --- | --- | ---
 nodeid | String | Node ID
 deviceid | Integer | Device id
 msgtype | Integer | Message type
 offsetfrom | String | Offset (0, 1m, 1h, 1d, 1w, ...)
 offsetto | String | Offset (0, 1m, 1h, 1d, 1w, ...)
+resolution | String | Data resolution (1m, 1h, 1d, 1w, ...) | Yes
 
 #### OUT: payload []:
 Property | Type | Description
