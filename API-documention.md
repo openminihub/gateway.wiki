@@ -8,6 +8,7 @@ List of API commands
 * [listDeviceTypes](#listdevicetypes-\--list-defined-device-types) - List defined device types
 * [listMessageTypes](#listmessagetypes-\--list-device-message-types) - List device message types
 * [listNodes](#listnodes-\--get-list-of-nodes) - Get list of nodes
+* [listActions](#listactions-\--get-list-of-actions) - Get list of actions
 * [updateGateway](#updategateway-\--update-gateway-software-from-git-repo) - update Gateway software from git repo
 * [controlGateway](#controlgateway-\--execute-command-on-gateway) - Execute command on gateway
 * [getDeviceValues](#getdevicevalues-\--get-requested-device-latest-values) - Get requested device latest values
@@ -150,6 +151,23 @@ devices[] |   | Array | Array of node devices
 |   | name | String | Device name | YES
 |   | placeid | String | Place ID where device is assigned | YES
 id |   | String | node ID
+
+## listActions - Get list of actions
+#### IN:  none
+
+#### OUT: payload[] :
+Property | Sub-property | Type | Description
+--- | --- | --- | --- | ---
+name |   | String | Action name
+rules[] |   | Array | Array of rules
+|   | type | String | Rule type
+|   | definition | String | Rule definition
+nodes[] |   | Array | Array of node devices. Format "nodeid-deviceid-msgtype"
+actions[] |   | Array | Array of actions
+|   | type | String | Action type
+|   | var | String | Node device
+|   | value | String | Value to set
+_id |   | String | node ID
 
 
 ## updateGateway - update Gateway software from git repo
