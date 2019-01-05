@@ -9,6 +9,7 @@ List of API commands
 * [listMessageTypes](#listmessagetypes-\--list-device-message-types) - List device message types
 * [listNodes](#listnodes-\--get-list-of-nodes) - Get list of nodes
 * [listActions](#listactions-\--get-list-of-actions) - Get list of actions
+* [createAction](#createaction-\--create-the-new-action) - Create the new action
 * [updateGateway](#updategateway-\--update-gateway-software-from-git-repo) - update Gateway software from git repo
 * [controlGateway](#controlgateway-\--execute-command-on-gateway) - Execute command on gateway
 * [getDeviceValues](#getdevicevalues-\--get-requested-device-latest-values) - Get requested device latest values
@@ -168,6 +169,26 @@ actions[] |   | Array | Array of actions
 |   | var | String | Node device
 |   | value | String | Value to set
 id |   | String | node ID
+
+
+## createAction - Create the new action
+#### IN: parameters[] :
+Property | Sub-property | Type | Description
+--- | --- | --- | ---
+name |   | String | Action name
+enabled |   | Boolean | Enable/disable action
+rules[] |   | Array | Array of rules
+|   | type | String | Rule type
+|   | definition | String | Rule definition
+actions[] |   | Array | Array of actions
+|   | type | String | Action type
+|   | var | String | Node device
+|   | value | String | Value to set
+
+#### OUT: payload:
+Property | Type | Description
+--- | --- | ---
+message | String | Status about executed command
 
 
 ## updateGateway - update Gateway software from git repo
