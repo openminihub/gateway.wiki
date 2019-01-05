@@ -159,6 +159,7 @@ id |   | String | node ID
 Property | Sub-property | Type | Description
 --- | --- | --- | ---
 name |   | String | Action name
+enabled |   | Boolean | Enable/disable action
 rules[] |   | Array | Array of rules
 |   | type | String | Rule type
 |   | definition | String | Rule definition
