@@ -162,12 +162,11 @@ name |   | String | Action name
 rules[] |   | Array | Array of rules
 |   | type | String | Rule type
 |   | definition | String | Rule definition
-nodes[] |   | Array | Array of node devices. Format "nodeid-deviceid-msgtype"
 actions[] |   | Array | Array of actions
 |   | type | String | Action type
 |   | var | String | Node device
 |   | value | String | Value to set
-_id |   | String | node ID
+id |   | String | node ID
 
 
 ## updateGateway - update Gateway software from git repo
