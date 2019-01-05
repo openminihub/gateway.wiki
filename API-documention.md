@@ -157,7 +157,7 @@ id |   | String | node ID
 
 #### OUT: payload[] :
 Property | Sub-property | Type | Description
---- | --- | --- | --- | ---
+--- | --- | --- | ---
 name |   | String | Action name
 rules[] |   | Array | Array of rules
 |   | type | String | Rule type
