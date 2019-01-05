@@ -10,6 +10,7 @@ List of API commands
 * [listNodes](#listnodes-\--get-list-of-nodes) - Get list of nodes
 * [listActions](#listactions-\--get-list-of-actions) - Get list of actions
 * [createAction](#createaction-\--create-the-new-action) - Create the new action
+* [updateAction](#updateaction-\--update-the-action) - Update the action
 * [updateGateway](#updategateway-\--update-gateway-software-from-git-repo) - update Gateway software from git repo
 * [controlGateway](#controlgateway-\--execute-command-on-gateway) - Execute command on gateway
 * [getDeviceValues](#getdevicevalues-\--get-requested-device-latest-values) - Get requested device latest values
@@ -181,6 +182,26 @@ rules[] |   | Array | Array of rules
 |   | type | String | Rule type
 |   | definition | String | Rule definition
 actions[] |   | Array | Array of actions
+|   | type | String | Action type
+|   | var | String | Node device
+|   | value | String | Value to set
+
+#### OUT: payload:
+Property | Type | Description
+--- | --- | ---
+message | String | Status about executed command
+
+## updateAction - Update the action
+#### IN: parameters[] :
+Property | Sub-property | Type | Description | Optional
+--- | --- | --- | --- | ---
+id |    | String | Action ID
+name |   | String | Action name | Yes
+enabled |   | Boolean | Enable/disable action | Yes
+rules[] |   | Array | Array of rules | Yes
+|   | type | String | Rule type
+|   | definition | String | Rule definition
+actions[] |   | Array | Array of actions | Yes
 |   | type | String | Action type
 |   | var | String | Node device
 |   | value | String | Value to set
