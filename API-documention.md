@@ -5,6 +5,7 @@ List of API commands
 * [renamePlace](#renameplace-\--rename-the-place) - Rename the place
 * [listPlaces](#listplaces-\--list-the-places) - List the Places
 * [listDevices](#listdevices-\--list-devices) - List Devices
+* [renameDevice](#renamedevice-\--rename-the-device) - Rename the device
 * [listDeviceTypes](#listdevicetypes-\--list-defined-device-types) - List defined device types
 * [listMessageTypes](#listmessagetypes-\--list-device-message-types) - List device message types
 * [listNodes](#listnodes-\--get-list-of-nodes) - Get list of nodes
@@ -75,10 +76,10 @@ List of API commands
 
 ## renamePlace - Rename the Place
 #### IN:  parameters :
-| Property | Type     | Description        | Optional? |
-| -------- | -------- | ------------------ | --------- |
-| id       | String[] | Place ID to rename |
-| name     | String   | Place name to set  |
+| Property | Type   | Description        | Optional? |
+| -------- | ------ | ------------------ | --------- |
+| id       | String | Place ID to rename |
+| name     | String | Place name to set  |
 #### OUT: payload :
 | Property | Type   | Description |
 | -------- | ------ | ----------- |
@@ -98,6 +99,18 @@ List of API commands
 | name     |              | String  | Device name                       | YES       |
 | placeid  |              | String  | Place ID where device is assigned | YES       |
 | nodeid   |              | String  | Node ID                           |
+
+## renameDevice - Rename the Device
+#### IN:  parameters :
+| Property | Type    | Description         | Optional? |
+| -------- | ------- | ------------------- | --------- |
+| nodeid   | String  | Node ID to rename   |
+| deviceid | Integer | Device ID to rename |
+| name     | String  | Device name to set  |
+#### OUT: payload :
+| Property | Type   | Description |
+| -------- | ------ | ----------- |
+| message  | String | Message     |
 
 ## listDeviceTypes - List defined device types
 #### IN: parameters :
@@ -140,10 +153,10 @@ List of API commands
 
 ## renameNode - Rename the Node
 #### IN:  parameters :
-| Property | Type     | Description       | Optional? |
-| -------- | -------- | ----------------- | --------- |
-| id       | String[] | Node ID to rename |
-| name     | String   | Node name to set  |
+| Property | Type   | Description       | Optional? |
+| -------- | ------ | ----------------- | --------- |
+| id       | String | Node ID to rename |
+| name     | String | Node name to set  |
 #### OUT: payload :
 | Property | Type   | Description |
 | -------- | ------ | ----------- |
