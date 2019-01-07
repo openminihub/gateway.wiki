@@ -69,9 +69,9 @@ List of API commands
 | -------- | -------- | --------------------------- | --------- |
 | id       | String[] | Array of place ID to remove |
 #### OUT: payload :
-| | | | | Property | Type           | Description | | | | |
-| -| -| -| -| ------------------------ | ------------------ | ------------------- |------ |------ |------ |------ |
-| | | | | message      | String | Message     |     |     |     |     |
+| Property | Type   | Description |
+| -------- | ------ | ----------- |
+| message  | String | Message     |
 
 ## renamePlace - Rename the Place
 #### IN:  parameters :
@@ -80,9 +80,9 @@ List of API commands
 | id       | String[] | Place ID to rename |
 | name     | String   | Place name to set  |
 #### OUT: payload :
-| | | Property | Type       | Description | | |
-| -| -| ---------------- | ------------ | --------------- |------ |------ |
-| | | message    | String | Message     |     |     |
+| Property | Type   | Description |
+| -------- | ------ | ----------- |
+| message  | String | Message     |
 
 ## listDevices - list devices
 #### IN: parameters :
@@ -145,25 +145,25 @@ List of API commands
 | id       | String[] | Node ID to rename |
 | name     | String   | Node name to set  |
 #### OUT: payload :
-Property | Type | Description
---- | --- | ---
-message | String | Message
+| Property | Type   | Description |
+| -------- | ------ | ----------- |
+| message  | String | Message     |
 
 ## listActions - Get list of actions
 #### IN:  none
 #### OUT: payload[] :
-|     | Property   | Sub-property | Type            | Description           |     |
-| --- | ---------- | ------------ | --------------- | --------------------- | --- |
-|     | name       |              | String          | Action name           |     |
-|     | enabled    |              | Boolean         | Enable/disable action |     |
-|     | rules[]    |              | Array           | Array of rules        |     |
-|     | type       | String       | Rule type       |                       |
-|     | definition | String       | Rule definition |                       |
-|     | actions[]  |              | Array           | Array of actions      |     |
-|     | type       | String       | Action type     |                       |
-|     | var        | String       | Node device     |                       |
-|     | value      | String       | Value to set    |                       |
-| id  |            | String       | node ID         |
+| Property   | Sub-property | Type    | Description           |
+| ---------- | ------------ | ------- | --------------------- |
+| name       |              | String  | Action name           |
+| enabled    |              | Boolean | Enable/disable action |
+| rules[]    |              | Array   | Array of rules        |
+| type       |              | String  | Rule type             |
+| definition |              | String  | Rule definition       |
+| actions[]  |              | Array   | Array of actions      |
+| type       |              | String  | Action type           |
+| var        |              | String  | Node device           |
+| value      |              | String  | Value to set          |
+| id         |              | String  | node ID               |
 
 ## createAction - Create the new action
 #### IN: parameters[] :
@@ -179,9 +179,9 @@ message | String | Message
 |           | var          | String  | Node device           |
 |           | value        | String  | Value to set          |
 #### OUT: payload:
-|     |     | Property | Type   | Description                   |     |     |
-| --- | --- | -------- | ------ | ----------------------------- | --- | --- |
-|     |     | message  | String | Status about executed command |     |     |
+| Property | Type   | Description                   |
+| -------- | ------ | ----------------------------- |
+| message  | String | Status about executed command |
 
 ## updateAction - Update the action
 #### IN: parameters[] :
@@ -198,9 +198,9 @@ message | String | Message
 |           | var          | String  | Node device           |
 |           | value        | String  | Value to set          |
 #### OUT: payload:
-| | Property | Type     | Description                   |                   |
-| -----| -------- | --------- | ----------------------------- |-------------------------- |
-| | message   | String | Status about executed command | |
+| Property | Type   | Description                   |
+| -------- | ------ | ----------------------------- |
+| message  | String | Status about executed command |
 
 ## updateGateway - update Gateway software from git repo
 #### IN: none
@@ -216,16 +216,16 @@ message | String | Message
 | sudo     | Boolean | Use 'sudo'         |
 | cmd      | String  | Command to execute |
 #### OUT: payload:
-Property | Type | Description
---- | --- | ---
-message | String | Status about executed command
+| Property | Type   | Description                   |
+| -------- | ------ | ----------------------------- |
+| message  | String | Status about executed command |
 
 ## getDeviceValues - Get requested device latest values
 #### IN: parameters[] :
-|     |     |     | Property | Type | Description | Optional? |     |  |  |
-| --- | --- | --- | -------- | ---- | ----------- | --------- | --- || |
-| | | | nodeid         | String   | Node ID                 | YES       |       |       |       |
-| | deviceid | Integer | Device ID     | YES       |       |
+| Property | Type    | Description | Optional? |
+| -------- | ------- | ----------- | --------- |
+| nodeid   | String  | Node ID     | YES       |
+| deviceid | Integer | Device ID   | YES       |
 #### OUT: payload[] :
 | Property   | Sub-propery | Type    | Description             |
 | ---------- | ----------- | ------- | ----------------------- |
@@ -285,9 +285,9 @@ message | String | Status about executed command
 
 ## detachDeviceFromPlace - Detach the device from the Place
 #### IN: parameters :
-| | | Property | Type        | Description | Optional? | | |
-| ----| ----| ---------- | ------------- | --------------------------- | --------------- |------ | |
-| | | nodeid       | String  | Node ID             | YES       |       |       |
+| Property | Type    | Description | Optional? |
+| -------- | ------- | ----------- | --------- |
+| nodeid   | String  | Node ID     | YES       |
 | deviceid | Integer | Device ID   | YES       |
 #### OUT: payload:
 | Property | Type   | Description                               |
@@ -318,9 +318,9 @@ None
 
 ## getNodeUpdateVersion - Get node newest available firmware version
 #### IN: parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-nodeid | String | Node ID | YES
+| Property | Type   | Description | Optional? |
+| -------- | ------ | ----------- | --------- |
+| nodeid   | String | Node ID     | YES       |
 #### OUT: payload[] :
 | Property | Sub-propery | Type   | Description                                               |
 | -------- | ----------- | ------ | --------------------------------------------------------- |
@@ -328,14 +328,13 @@ nodeid | String | Node ID | YES
 
 ## nodeUpdate - Update node with newest available firmware version
 #### IN: parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-nodeid | String | Node ID | YES
+| Property | Type   | Description | Optional? |
+| -------- | ------ | ----------- | --------- |
+| nodeid   | String | Node ID     | YES       |
 #### OUT: payload[] :
 | Property | Sub-propery | Type   | Description                       |
 | -------- | ----------- | ------ | --------------------------------- |
 | message  |             | String | Information about firmware update |
-
 
 ## getUpdateInfo - Get update information
 #### IN: parameters[] :
@@ -371,9 +370,9 @@ None
 | id       | String[] | Array of device type ID |
 
 ### OUT: payload :
-Property | Type | Description
---- | --- | ---
-message | String | Message
+| Property | Type   | Description |
+| -------- | ------ | ----------- |
+| message  | String | Message     |
 
 
 ## createDeviceType - create virtual device
