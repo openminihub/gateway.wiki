@@ -245,6 +245,7 @@ List of API commands
 | nodeid     |             | String  | Node ID                 |
 | deviceid   |             | Integer | Device id               |
 | devicetype |             | Integer | Device type             |
+| devicename |             | String  | Device name             |
 | messages   |             | Array[] | List of device messages |
 |            | msgtype     | Integer | Message type            |
 |            | msgvalue    | Float   | Message value           |
