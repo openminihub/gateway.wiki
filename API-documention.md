@@ -26,142 +26,124 @@ List of API commands
 * [getUpdateInfo](#getupdateinfo-\--get-update-information) - Get update information
 
 ### To call API commands you must provide:
-Property | Type | Description
---- | --- | ---
-ID | Integer | Command ID
-CMD | String | Command name
-PARAMETERS | Array | List of parameters required for command
+| Property   | Type    | Description                             |
+| ---------- | ------- | --------------------------------------- |
+| ID         | Integer | Command ID                              |
+| CMD        | String  | Command name                            |
+| PARAMETERS | Array   | List of parameters required for command |
 
 ### Command _OUTPUT_ will return:
-Property | Type | Description
---- | --- | ---
-ID | Integer | Command ID
-RESULT | Integer | Command result [0-false,1-true]
-PAYLOAD | Array | List of payload
-
+| Property | Type    | Description                     |
+| -------- | ------- | ------------------------------- |
+| ID       | Integer | Command ID                      |
+| RESULT   | Integer | Command result [0-false,1-true] |
+| PAYLOAD  | Array   | List of payload                 |
 
 ## createPlace - Create the new Place
 #### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-name | String | Place name
-parentid | String | Parent place ID | YES
-
+| Property | Type   | Description     | Optional? |
+| -------- | ------ | --------------- | --------- |
+| name     | String | Place name      |
+| parentid | String | Parent place ID | YES       |
 #### OUT: payload :
-Property | Type | Description
---- | --- | ---
-id | String | Place ID
-
+| Property | Type   | Description |
+| -------- | ------ | ----------- |
+| id       | String | Place ID    |
 
 ## listPlaces - List the Places
 #### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-parentid | String[] | Array of parent place ID | YES
-
+| Property | Type     | Description              | Optional? |
+| -------- | -------- | ------------------------ | --------- |
+| parentid | String[] | Array of parent place ID | YES       |
 #### OUT: payload[] :
-Property | Type | Description
---- | --- | ---
-name | String | Place name
-parentid | String | Parent place ID
-devices | String[] | Array of devices ID attached to place
-id | String | Place ID
-
+| Property | Type     | Description                           |
+| -------- | -------- | ------------------------------------- |
+| name     | String   | Place name                            |
+| parentid | String   | Parent place ID                       |
+| devices  | String[] | Array of devices ID attached to place |
+| id       | String   | Place ID                              |
 
 ## removePlace - Remove the Place
 #### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-id | String[] | Array of place ID to remove
-
+| Property | Type     | Description                 | Optional? |
+| -------- | -------- | --------------------------- | --------- |
+| id       | String[] | Array of place ID to remove |
 #### OUT: payload :
-Property | Type | Description
---- | --- | ---
-message | String | Message
+| | | | | Property | Type           | Description | | | | |
+| -| -| -| -| ------------------------ | ------------------ | ------------------- |------ |------ |------ |------ |
+| | | | | message      | String | Message     |     |     |     |     |
 
 ## renamePlace - Rename the Place
 #### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-id | String[] | Place ID to rename
-name | String | Place name to set
-
+| Property | Type     | Description        | Optional? |
+| -------- | -------- | ------------------ | --------- |
+| id       | String[] | Place ID to rename |
+| name     | String   | Place name to set  |
 #### OUT: payload :
-Property | Type | Description
---- | --- | ---
-message | String | Message
-
+| | | Property | Type       | Description | | |
+| -| -| ---------------- | ------------ | --------------- |------ |------ |
+| | | message    | String | Message     |     |     |
 
 ## listDevices - list devices
 #### IN: parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-devicetype | Integer[] | Array of device types | YES
-placeid | String[] | Array of place ID <br/>__null__ - to get not assigned devices <br/> __"all"__ - to get all assigned devices | YES
-
+| Property   | Type      | Description                                                                                                 | Optional? |
+| ---------- | --------- | ----------------------------------------------------------------------------------------------------------- | --------- |
+| devicetype | Integer[] | Array of device types                                                                                       | YES       |
+| placeid    | String[]  | Array of place ID <br/>__null__ - to get not assigned devices <br/> __"all"__ - to get all assigned devices | YES       |
 #### OUT: payload[]:
-Property | Sub-property |Type | Description | Optional?
---- | --- | --- | --- | ---
-id |   | Integer | Device id in node
-type |   | Integer | Device type
-name |   | String | Device name | YES
-placeid |   | String | Place ID where device is assigned | YES
-nodeid |   | String | Node ID
-
-
-
+| Property | Sub-property | Type    | Description                       | Optional? |
+| -------- | ------------ | ------- | --------------------------------- | --------- |
+| id       |              | Integer | Device id in node                 |
+| type     |              | Integer | Device type                       |
+| name     |              | String  | Device name                       | YES       |
+| placeid  |              | String  | Place ID where device is assigned | YES       |
+| nodeid   |              | String  | Node ID                           |
 
 ## listDeviceTypes - List defined device types
 #### IN: parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-types | Integer[] | Array of device types | YES
-
+| Property | Type      | Description           | Optional? |
+| -------- | --------- | --------------------- | --------- |
+| types    | Integer[] | Array of device types | YES       |
 #### OUT: payload:
-Property | Type | Description
---- | --- | ---
-name | String | Device type description/name
-value | String | Device type value definition
-type | Integer | Device type
-
+| Property | Type    | Description                  |
+| -------- | ------- | ---------------------------- |
+| name     | String  | Device type description/name |
+| value    | String  | Device type value definition |
+| type     | Integer | Device type                  |
 
 ## listMessageTypes - List device message types
 #### IN: parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-types | Integer[] | Array of device message types | YES
-
+| Property | Type      | Description                   | Optional? |
+| -------- | --------- | ----------------------------- | --------- |
+| types    | Integer[] | Array of device message types | YES       |
 #### OUT: payload:
-Property | Type | Description
---- | --- | ---
-name | String | Device message type description
-value | String | Device message type value definition
-type | Integer | Device message type
-
+| Property | Type    | Description                          |
+| -------- | ------- | ------------------------------------ |
+| name     | String  | Device message type description      |
+| value    | String  | Device message type value definition |
+| type     | Integer | Device message type                  |
 
 ## listNodes - Get list of nodes
 #### IN:  none
-
 #### OUT: payload[] :
-Property | Sub-property | Type | Description | Optional?
---- | --- | --- | --- | ---
-type |   | String | Node type (OpenNode / ESP)
-name |   | String | Node firmware name
-version |   | String | Node firmware version
-devices[] |   | Array | Array of node devices
-|   | id | String | Device ID
-|   | type | String | Device type
-|   | name | String | Device name | YES
-|   | placeid | String | Place ID where device is assigned | YES
-id |   | String | node ID
+| Property  | Sub-property | Type   | Description                       | Optional? |
+| --------- | ------------ | ------ | --------------------------------- | --------- |
+| type      |              | String | Node type (OpenNode / ESP)        |
+| name      |              | String | Node firmware name                |
+| version   |              | String | Node firmware version             |
+| devices[] |              | Array  | Array of node devices             |
+|           | id           | String | Device ID                         |
+|           | type         | String | Device type                       |
+|           | name         | String | Device name                       | YES       |
+|           | placeid      | String | Place ID where device is assigned | YES       |
+| id        |              | String | node ID                           |
 
 ## renameNode - Rename the Node
 #### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-id | String[] | Node ID to rename
-name | String | Node name to set
-
+| Property | Type     | Description       | Optional? |
+| -------- | -------- | ----------------- | --------- |
+| id       | String[] | Node ID to rename |
+| name     | String   | Node name to set  |
 #### OUT: payload :
 Property | Type | Description
 --- | --- | ---
@@ -169,310 +151,239 @@ message | String | Message
 
 ## listActions - Get list of actions
 #### IN:  none
-
 #### OUT: payload[] :
-Property | Sub-property | Type | Description
---- | --- | --- | ---
-name |   | String | Action name
-enabled |   | Boolean | Enable/disable action
-rules[] |   | Array | Array of rules
-|   | type | String | Rule type
-|   | definition | String | Rule definition
-actions[] |   | Array | Array of actions
-|   | type | String | Action type
-|   | var | String | Node device
-|   | value | String | Value to set
-id |   | String | node ID
-
+|     | Property   | Sub-property | Type            | Description           |     |
+| --- | ---------- | ------------ | --------------- | --------------------- | --- |
+|     | name       |              | String          | Action name           |     |
+|     | enabled    |              | Boolean         | Enable/disable action |     |
+|     | rules[]    |              | Array           | Array of rules        |     |
+|     | type       | String       | Rule type       |                       |
+|     | definition | String       | Rule definition |                       |
+|     | actions[]  |              | Array           | Array of actions      |     |
+|     | type       | String       | Action type     |                       |
+|     | var        | String       | Node device     |                       |
+|     | value      | String       | Value to set    |                       |
+| id  |            | String       | node ID         |
 
 ## createAction - Create the new action
 #### IN: parameters[] :
-Property | Sub-property | Type | Description
---- | --- | --- | ---
-name |   | String | Action name
-enabled |   | Boolean | Enable/disable action
-rules[] |   | Array | Array of rules
-|   | type | String | Rule type
-|   | definition | String | Rule definition
-actions[] |   | Array | Array of actions
-|   | type | String | Action type
-|   | var | String | Node device
-|   | value | String | Value to set
-
+| Property  | Sub-property | Type    | Description           |
+| --------- | ------------ | ------- | --------------------- |
+| name      |              | String  | Action name           |
+| enabled   |              | Boolean | Enable/disable action |
+| rules[]   |              | Array   | Array of rules        |
+|           | type         | String  | Rule type             |
+|           | definition   | String  | Rule definition       |
+| actions[] |              | Array   | Array of actions      |
+|           | type         | String  | Action type           |
+|           | var          | String  | Node device           |
+|           | value        | String  | Value to set          |
 #### OUT: payload:
-Property | Type | Description
---- | --- | ---
-message | String | Status about executed command
+|     |     | Property | Type   | Description                   |     |     |
+| --- | --- | -------- | ------ | ----------------------------- | --- | --- |
+|     |     | message  | String | Status about executed command |     |     |
 
 ## updateAction - Update the action
 #### IN: parameters[] :
-Property | Sub-property | Type | Description | Optional
---- | --- | --- | --- | ---
-id |    | String | Action ID
-name |   | String | Action name | Yes
-enabled |   | Boolean | Enable/disable action | Yes
-rules[] |   | Array | Array of rules | Yes
-|   | type | String | Rule type
-|   | definition | String | Rule definition
-actions[] |   | Array | Array of actions | Yes
-|   | type | String | Action type
-|   | var | String | Node device
-|   | value | String | Value to set
-
+| Property  | Sub-property | Type    | Description           | Optional |
+| --------- | ------------ | ------- | --------------------- | -------- |
+| id        |              | String  | Action ID             |
+| name      |              | String  | Action name           | Yes      |
+| enabled   |              | Boolean | Enable/disable action | Yes      |
+| rules[]   |              | Array   | Array of rules        | Yes      |
+|           | type         | String  | Rule type             |
+|           | definition   | String  | Rule definition       |
+| actions[] |              | Array   | Array of actions      | Yes      |
+|           | type         | String  | Action type           |
+|           | var          | String  | Node device           |
+|           | value        | String  | Value to set          |
 #### OUT: payload:
-Property | Type | Description
---- | --- | ---
-message | String | Status about executed command
-
+| | Property | Type     | Description                   |                   |
+| -----| -------- | --------- | ----------------------------- |-------------------------- |
+| | message   | String | Status about executed command | |
 
 ## updateGateway - update Gateway software from git repo
 #### IN: none
-
 #### OUT: payload:
-Property | Type | Description
---- | --- | ---
-message | String | Status about GW update process
+| Property | Type   | Description                    |
+| -------- | ------ | ------------------------------ |
+| message  | String | Status about GW update process |
 
 ## controlGateway - Execute command on gateway
 #### IN: parameters[] :
-Property | Type | Description
---- | --- | ---
-sudo | Boolean | Use 'sudo'
-cmd | String | Command to execute
-
+| Property | Type    | Description        |
+| -------- | ------- | ------------------ |
+| sudo     | Boolean | Use 'sudo'         |
+| cmd      | String  | Command to execute |
 #### OUT: payload:
 Property | Type | Description
 --- | --- | ---
 message | String | Status about executed command
 
-
 ## getDeviceValues - Get requested device latest values
 #### IN: parameters[] :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-nodeid | String | Node ID | YES
-deviceid | Integer | Device ID | YES
-
+|     |     |     | Property | Type | Description | Optional? |     |  |  |
+| --- | --- | --- | -------- | ---- | ----------- | --------- | --- || |
+| | | | nodeid         | String   | Node ID                 | YES       |       |       |       |
+| | deviceid | Integer | Device ID     | YES       |       |
 #### OUT: payload[] :
-Property | Sub-propery | Type | Description
---- | --- | --- | ---
-nodeid |   | String | Node ID
-deviceid |   | Integer | Device id
-devicetype |   | Integer | Device type
-messages |   | Array[] | List of device messages
-|   | msgtype | Integer | Message type
-|   | msgvalue | Float | Message value
-|   | msgdata | String | Message data
-|   | updated | Integer | Last update timestamp
-|   | rssi | Integer | Signal strnegth
-|   | id | String | Message ID
+| Property   | Sub-propery | Type    | Description             |
+| ---------- | ----------- | ------- | ----------------------- |
+| nodeid     |             | String  | Node ID                 |
+| deviceid   |             | Integer | Device id               |
+| devicetype |             | Integer | Device type             |
+| messages   |             | Array[] | List of device messages |
+|            | msgtype     | Integer | Message type            |
+|            | msgvalue    | Float   | Message value           |
+|            | msgdata     | String  | Message data            |
+|            | updated     | Integer | Last update timestamp   |
+|            | rssi        | Integer | Signal strnegth         |
+|            | id          | String  | Message ID              |
 
 ## getDeviceValueHistory - Get device value history)
 #### IN: parameters :
-Property | Type | Description | Optional
---- | --- | --- | ---
-nodeid | String | Node ID
-deviceid | Integer | Device id
-msgtype | Integer | Message type
-offsetfrom | String | Offset (0, 1m, 1h, 1d, 1w, ...)
-offsetto | String | Offset (0, 1m, 1h, 1d, 1w, ...)
-resolution | String | Data resolution (1m, 1h, 1d, 1w, ...) | Yes
-
+| Property   | Type    | Description                           | Optional |
+| ---------- | ------- | ------------------------------------- | -------- |
+| nodeid     | String  | Node ID                               |
+| deviceid   | Integer | Device id                             |
+| msgtype    | Integer | Message type                          |
+| offsetfrom | String  | Offset (0, 1m, 1h, 1d, 1w, ...)       |
+| offsetto   | String  | Offset (0, 1m, 1h, 1d, 1w, ...)       |
+| resolution | String  | Data resolution (1m, 1h, 1d, 1w, ...) | Yes      |
 #### OUT: payload []:
-Property | Type | Description
---- | --- | ---
-time | Time | Unix timestamp
-msgvalue | Float | Requested device message value
+| Property | Type  | Description                    |
+| -------- | ----- | ------------------------------ |
+| time     | Time  | Unix timestamp                 |
+| msgvalue | Float | Requested device message value |
 
 ## setDeviceValue - Set device value
 #### IN: parameters[] :
-Property | Type | Description
---- | --- | ---
-nodeid | String | Node ID
-deviceid | Integer | Device id
-devicetype | Integer | Device type
-msgtype | Integer | Message type
-msgvalue | Float | Message value
-msgdata | String | Message data
-
+| Property   | Type    | Description   |
+| ---------- | ------- | ------------- |
+| nodeid     | String  | Node ID       |
+| deviceid   | Integer | Device id     |
+| devicetype | Integer | Device type   |
+| msgtype    | Integer | Message type  |
+| msgvalue   | Float   | Message value |
+| msgdata    | String  | Message data  |
 #### OUT: payload:
-Property | Type | Description
---- | --- | ---
-message | String | Status about device attaching to place
-
+|     | Property | Type   | Description                            |     |
+| --- | -------- | ------ | -------------------------------------- | --- |
+|     | message  | String | Status about device attaching to place |     |
 
 ## attachDeviceToPlace - Attach the device to the Place
 #### IN: parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-nodeid | String | Node ID | YES
-deviceid | Integer | Device ID | YES
-placeid | String | Place ID | YES
-
+| Property | Type    | Description | Optional? |
+| -------- | ------- | ----------- | --------- |
+| nodeid   | String  | Node ID     | YES       |
+| deviceid | Integer | Device ID   | YES       |
+| placeid  | String  | Place ID    | YES       |
 #### OUT: payload:
-Property | Type | Description
---- | --- | ---
-message | String | Status about device attaching to place
+| Property | Type   | Description                            |
+| -------- | ------ | -------------------------------------- |
+| message  | String | Status about device attaching to place |
 
 ## detachDeviceFromPlace - Detach the device from the Place
 #### IN: parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-nodeid | String | Node ID | YES
-deviceid | Integer | Device ID | YES
-
+| | | Property | Type        | Description | Optional? | | |
+| ----| ----| ---------- | ------------- | --------------------------- | --------------- |------ | |
+| | | nodeid       | String  | Node ID             | YES       |       |       |
+| deviceid | Integer | Device ID   | YES       |
 #### OUT: payload:
-Property | Type | Description
---- | --- | ---
-message | String | Status about device detaching fromo place
-
+| Property | Type   | Description                               |
+| -------- | ------ | ----------------------------------------- |
+| message  | String | Status about device detaching fromo place |
 
 ## subscribeForDeviceMessages - Subscribe for device messages
 #### IN: parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-nodeid | String | Node ID | YES
-deviceid | Integer | Device ID | YES
-disable | Boolean | Disable subscription for specified devices | YES
-
+| Property | Type    | Description                                | Optional? |
+| -------- | ------- | ------------------------------------------ | --------- |
+| nodeid   | String  | Node ID                                    | YES       |
+| deviceid | Integer | Device ID                                  | YES       |
+| disable  | Boolean | Disable subscription for specified devices | YES       |
 #### OUT: payload:
-Property | Type | Description
---- | --- | ---
-message | String | Status about device detaching from place
+| Property | Type   | Description                              |
+| -------- | ------ | ---------------------------------------- |
+| message  | String | Status about device detaching from place |
 
 
 ## listSubscribedDevices - List subscribed devices
 #### IN: parameters[] :
 None
-
 #### OUT: payload[] :
-Property | Sub-propery | Type | Description
---- | --- | --- | ---
-nodeid |   | String | Node ID
-deviceid |   | Integer | Device ID
+| Property | Sub-propery | Type    | Description |
+| -------- | ----------- | ------- | ----------- |
+| nodeid   |             | String  | Node ID     |
+| deviceid |             | Integer | Device ID   |
 
 ## getNodeUpdateVersion - Get node newest available firmware version
 #### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 nodeid | String | Node ID | YES
-
 #### OUT: payload[] :
-Property | Sub-propery | Type | Description
---- | --- | --- | ---
-version |   | String | Version available for update ("0" if no update available)
+| Property | Sub-propery | Type   | Description                                               |
+| -------- | ----------- | ------ | --------------------------------------------------------- |
+| version  |             | String | Version available for update ("0" if no update available) |
 
 ## nodeUpdate - Update node with newest available firmware version
 #### IN: parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
 nodeid | String | Node ID | YES
-
 #### OUT: payload[] :
-Property | Sub-propery | Type | Description
---- | --- | --- | ---
-message |   | String | Information about firmware update
+| Property | Sub-propery | Type   | Description                       |
+| -------- | ----------- | ------ | --------------------------------- |
+| message  |             | String | Information about firmware update |
 
 
 ## getUpdateInfo - Get update information
 #### IN: parameters[] :
 None
-
 #### OUT: payload[] :
-Property | Sub-propery | Type | Description
---- | --- | --- | ---
-gw |   | Boolean | Does GW has an update
-opennode |   | Array | List of OpenNodes having an update
-|   | name | String | OpenNode name
-|   | version | String | Version available for update
-log |   | String | Change log for update
-
-
-==============================
-========== OBSOLETE ==========
-==============================
-
-listUnusedDevices - Get list of unassigned devices
-=================
-IN:  none
-OUT: id, result, payload:[{ device, name, messages:[], object, id }]
-
-getNodeContactValues
-====================
-IN:  parameters : { nodes:[] }
-OUT: payload:[{ node, contact, type, message, value, updated, rssi, id }]
-
-getNodeContacts - use getNodeContactValues
-===============
-IN:  parameters : { node }
-OUT: payload : 
-
-listNodesForObject - use listObjects
-==================
-IN:  parameters : { object }
-OUT: payload : { nodes: [] }
-
-## createDeviceType - create virtual device
-### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-name | String | Virtual device name
-contacttype | String[] | Array of contact types
-
-### OUT: payload :
-Property | Type | Description
---- | --- | ---
-id | String | Device type ID
-
-## removeDeviceType - Remove virtual device template
-### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-id | String[] | Array of device type ID
-
-### OUT: payload :
-Property | Type | Description
---- | --- | ---
-message | String | Message
-
+| Property | Sub-propery | Type    | Description                        |
+| -------- | ----------- | ------- | ---------------------------------- |
+| gw       |             | Boolean | Does GW has an update              |
+| opennode |             | Array   | List of OpenNodes having an update |
+|          | name        | String  | OpenNode name                      |
+|          | version     | String  | Version available for update       |
+| log      |             | String  | Change log for update              |
 
 ## listDeviceTypes - list availale virtual devices by contact type
 ### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-contacttype | String[] | Array of list contact types | YES
-
+| Property    | Type     | Description                 | Optional? |
+| ----------- | -------- | --------------------------- | --------- |
+| contacttype | String[] | Array of list contact types | YES       |
 ### OUT: payload:
-Property | Type | Description
---- | --- | ---
-name | String | Device name
-contacttype | String[] | Array of contact types in device
-id | String | Device type ID
+| Property    | Type     | Description                      |
+| ----------- | -------- | -------------------------------- |
+| name        | String   | Device name                      |
+| contacttype | String[] | Array of contact types in device |
+| id          | String   | Device type ID                   |
 
-## createDevice - Create virtual device from template
-### IN: parameters :
-Property | Sub-property |Type | Description | Optional?
---- | --- | --- | --- | ---
-devicetypeid |   | String | Device type ID
-name |   | String | Device name
-objectid |   | String | Object ID
-contact[] |
-|   | contacttype | String | Contact type
-|   | nodeid | String | Node ID
-|   | contactid | String | Node contact id
 
-### OUT: payload:
-Property | Type | Description
---- | --- | ---
-id | String | Device ID
+# NOT IMPLEMENTED
 
-## removeDevice - remove virtual device
+## removeDeviceType - Remove virtual device template
 ### IN:  parameters :
-Property | Type | Description | Optional?
---- | --- | --- | ---
-id | String[] | Array of device ID |
+| Property | Type     | Description             | Optional? |
+| -------- | -------- | ----------------------- | --------- |
+| id       | String[] | Array of device type ID |
 
-### OUT: payload[]:
+### OUT: payload :
 Property | Type | Description
 --- | --- | ---
 message | String | Message
+
+
+## createDeviceType - create virtual device
+### IN:  parameters :
+| Property    | Type     | Description            | Optional? |
+| ----------- | -------- | ---------------------- | --------- |
+| name        | String   | Virtual device name    |
+| contacttype | String[] | Array of contact types |
+
+### OUT: payload :
+| Property | Type   | Description    |
+| -------- | ------ | -------------- |
+| id       | String | Device type ID |
