@@ -8,6 +8,7 @@ List of API commands
 * [listDeviceTypes](#listdevicetypes-\--list-defined-device-types) - List defined device types
 * [listMessageTypes](#listmessagetypes-\--list-device-message-types) - List device message types
 * [listNodes](#listnodes-\--get-list-of-nodes) - Get list of nodes
+* [renameNode](#renamenode-\--rename-the-node) - Rename the node
 * [listActions](#listactions-\--get-list-of-actions) - Get list of actions
 * [createAction](#createaction-\--create-the-new-action) - Create the new action
 * [updateAction](#updateaction-\--update-the-action) - Update the action
@@ -82,8 +83,8 @@ message | String | Message
 #### IN:  parameters :
 Property | Type | Description | Optional?
 --- | --- | --- | ---
-id | String[] | Array of place ID to remove
-name | String | Place name
+id | String[] | Place ID to rename
+name | String | Place name to set
 
 #### OUT: payload :
 Property | Type | Description
@@ -153,6 +154,18 @@ devices[] |   | Array | Array of node devices
 |   | name | String | Device name | YES
 |   | placeid | String | Place ID where device is assigned | YES
 id |   | String | node ID
+
+## renameNode - Rename the Node
+#### IN:  parameters :
+Property | Type | Description | Optional?
+--- | --- | --- | ---
+id | String[] | Node ID to rename
+name | String | Node name to set
+
+#### OUT: payload :
+Property | Type | Description
+--- | --- | ---
+message | String | Message
 
 ## listActions - Get list of actions
 #### IN:  none
