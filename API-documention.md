@@ -96,7 +96,7 @@ List of API commands
 | -------- | ------------ | ------- | --------------------------------- | --------- |
 | id       |              | Integer | Device id in node                 |
 | type     |              | Integer | Device type                       |
-| name     |              | String  | Device name                       | YES       |
+| name     |              | String  | Device name                       |
 | placeid  |              | String  | Place ID where device is assigned | YES       |
 | nodeid   |              | String  | Node ID                           |
 
@@ -142,7 +142,8 @@ List of API commands
 | Property  | Sub-property | Type   | Description                       | Optional? |
 | --------- | ------------ | ------ | --------------------------------- | --------- |
 | type      |              | String | Node type (OpenNode / ESP)        |
-| name      |              | String | Node firmware name                |
+| name      |              | String | Node name                         |
+| board     |              | String | Node firmware name                |
 | version   |              | String | Node firmware version             |
 | devices[] |              | Array  | Array of node devices             |
 |           | id           | String | Device ID                         |
