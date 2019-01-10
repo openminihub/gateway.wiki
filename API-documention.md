@@ -104,8 +104,8 @@ List of API commands
 #### IN:  parameters :
 | Property | Type    | Description         | Optional? |
 | -------- | ------- | ------------------- | --------- |
+| id       | Integer | Device ID to rename |
 | nodeid   | String  | Node ID to rename   |
-| deviceid | Integer | Device ID to rename |
 | name     | String  | Device name to set  |
 #### OUT: payload :
 | Property | Type   | Description |
