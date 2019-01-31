@@ -1,47 +1,16 @@
 # OpenMiniHub Gateway API
 List of API commands
-- [OpenMiniHub Gateway API](#openminihub-gateway-api)
-    - [To call API commands you must provide:](#to-call-api-commands-you-must-provide)
-    - [Command _OUTPUT_ will return:](#command-output-will-return)
-  - [createPlace - Create the new Place](#createplace---create-the-new-place)
-      - [IN: parameters :](#in-parameters)
-      - [OUT: payload :](#out-payload)
-  - [listPlaces - List the Places](#listplaces---list-the-places)
-      - [IN: parameters :](#in-parameters--1)
-      - [OUT: payload[] :](#out-payload)
-  - [removePlace - Remove the Place](#removeplace---remove-the-place)
-      - [IN: parameters :](#in-parameters--2)
-      - [OUT: payload :](#out-payload--1)
-  - [renamePlace - Rename the Place](#renameplace---rename-the-place)
-      - [IN: parameters :](#in-parameters--3)
-      - [OUT: payload :](#out-payload--2)
-  - [listDevices - list devices](#listdevices---list-devices)
-      - [IN: parameters :](#in-parameters--4)
-      - [OUT: payload[] :](#out-payload--1)
-  - [renameDevice - Rename the Device](#renamedevice---rename-the-device)
-      - [IN: parameters :](#in-parameters--5)
-      - [OUT: payload :](#out-payload--3)
-  - [listDeviceTypes - List defined device types](#listdevicetypes---list-defined-device-types)
-      - [IN: parameters :](#in-parameters--6)
-      - [OUT: payload[] :](#out-payload--2)
-  - [listMessageTypes - List device message types](#listmessagetypes---list-device-message-types)
-      - [IN: parameters :](#in-parameters--7)
-      - [OUT: payload[] :](#out-payload--3)
-  - [listNodes - Get list of nodes](#listnodes---get-list-of-nodes)
-      - [IN: none](#in-none)
-      - [OUT: payload[] :](#out-payload--4)
-  - [renameNode - Rename the Node](#renamenode---rename-the-node)
-      - [IN: parameters :](#in-parameters--8)
-      - [OUT: payload :](#out-payload--4)
-  - [getDeviceValues - Get requested device latest values](#getdevicevalues---get-requested-device-latest-values)
-      - [IN: parameters[] :](#in-parameters)
-      - [OUT: payload[] :](#out-payload--5)
-  - [attachDeviceToPlace - Attach the device to the Place](#attachdevicetoplace---attach-the-device-to-the-place)
-      - [IN: parameters :](#in-parameters--9)
-      - [OUT: payload:](#out-payload)
-  - [detachDeviceFromPlace - Detach the device from the Place](#detachdevicefromplace---detach-the-device-from-the-place)
-      - [IN: parameters :](#in-parameters--10)
-      - [OUT: payload:](#out-payload-1)
+* [listPlaces](#listplaces-\--list-the-places) - List the Places
+* [createPlace](#createplace-\--create-the-new-place) - Create the new Place
+* [renamePlace](#renameplace-\--rename-the-place) - Rename the place
+* [removePlace](#removeplace-\--remove-the-place) - Delete the place
+* [listDevices](#listdevices-\--list-devices) - List Devices
+* [renameDevice](#renamedevice-\--rename-the-device) - Rename the device
+* [listNodes](#listnodes-\--get-list-of-nodes) - Get list of nodes
+* [renameNode](#renamenode-\--rename-the-node) - Rename the node
+* [getDeviceValues](#getdevicevalues-\--get-requested-device-latest-values) - Get requested device latest values
+* [attachDeviceToPlace](#attachdevicetoplace-\--attach-the-device-to-the-place) - Attach the device to the Place
+* [detachDeviceFromPlace](#detachdevicefromplace-\--detach-the-device-from-the-place) - Detach the device from the Place
 
 ### To call API commands you must provide:
 | Property   | Type    | Description                             |
